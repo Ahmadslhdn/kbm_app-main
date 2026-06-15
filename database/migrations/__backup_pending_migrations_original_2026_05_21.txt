@@ -1,0 +1,8 @@
+Backup note: This file is created to document that pending migrations were edited and should be deleted after cleanup.
+Files affected:
+- 2026_01_26_000004_create_jadwal_pelajarans_table.php
+- 2026_02_01_000001_create_barcode_histories_table.php
+- 2026_05_07_000002_create_agenda_kbms_table.php
+- 2026_05_13_010250_add_prota_prosem_to_master_kbms_table.php
+Current state may be non-original; cleanup should revert by using intended original schema blocks from repository history.
+

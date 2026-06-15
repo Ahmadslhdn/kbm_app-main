@@ -1,0 +1,23 @@
+# TODO - Pemisahan UC8 (Input Agenda KBM) & UC9 (Input Rekap Absensi Siswa)
+
+- [x] Membuat controller baru untuk UC8 (AgendaKbmController):
+  - hanya validasi field: absensi_id, master_kbm_id, materi, catatan
+  - redirect setelah simpan ke halaman UC9 terkait absensi_id
+- [x] Membuat controller baru untuk UC9 (RekapAbsensiController):
+  - show form rekap absensi per absensi_id
+  - store rekap (jml_hadir, jml_sakit, jml_izin, jml_alfa)
+  - update/insert pada AgendaKbm untuk absensi_id
+  - redirect setelah simpan ke halaman index (daftar agenda)
+- [x] Update routes:
+  - UC8: GET /guru/agenda/create/{absensi_id} tetap, POST target khusus UC8
+  - UC9: GET /guru/rekap-siswa/create/{absensi_id}, POST khusus UC9
+  - route index tersedia
+- [x] Update views:
+  - resources/views/guru/agenda/create.blade.php: bagian UC9 dipisah
+  - resources/views/guru/rekap-siswa/create.blade.php tersedia
+- [x] Update sidebar guru (layouts/app.blade.php):
+  - item "Input Rekap Absensi Siswa" diarahkan ke route UC9
+- [x] Update tombol Edit di daftar agenda (guru/agenda/index.blade.php):
+  - tombol edit menuju UC8 dan UC9 sesuai UX
+- [ ] Testing cepat:
+  - skenario: Scan Absensi -> UC8 -> Simpan -> UC9 -> Simpan -> kembali index

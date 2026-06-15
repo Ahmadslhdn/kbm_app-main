@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="D:\laragon\www\kbm_app-main\phpunit.xml" tests="15" assertions="15" errors="8" failures="0" skipped="0" time="0.036575">
+    <testsuite name="Unit" tests="15" assertions="15" errors="8" failures="0" skipped="0" time="0.036575">
+      <testsuite name="Tests\Unit\AbsensiControllerTest" file="D:\laragon\www\kbm_app-main\tests\Unit\AbsensiControllerTest.php" tests="8" assertions="0" errors="8" failures="0" skipped="0" time="0.000000">
+        <testcase name="test_cek_absensi_belum_absen" file="D:\laragon\www\kbm_app-main\tests\Unit\AbsensiControllerTest.php" line="24" class="Tests\Unit\AbsensiControllerTest" classname="Tests.Unit.AbsensiControllerTest" assertions="0" time="0.000000">
+          <error type="Illuminate\Database\QueryException">Tests\Unit\AbsensiControllerTest::test_cek_absensi_belum_absen&#13;
+Illuminate\Database\QueryException: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it (Connection: mysql, SQL: select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`)
+&#13;
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:824
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:978
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:957
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:780
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:397
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:343
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:360
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Schema\Builder.php:174
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Migrations\DatabaseMigrationRepository.php:185
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Migrations\Migrator.php:753
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Console\Migrations\FreshCommand.php:67
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Migrations\Migrator.php:666
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Console\Migrations\FreshCommand.php:66
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:36
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\Util.php:43
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:96
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:35
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\Container.php:836
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Console\Command.php:211
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Command\Command.php:318
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Console\Command.php:180
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Application.php:1055
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Application.php:356
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Application.php:195
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Console\Application.php:165
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Console\Kernel.php:426
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Testing\PendingCommand.php:451
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Testing\PendingCommand.php:675
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithConsole.php:87
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\RefreshDatabase.php:119
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\RefreshDatabase.php:84
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\RefreshDatabase.php:25
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithTestCaseLifecycle.php:209
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithTestCaseLifecycle.php:97
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\TestCase.php:63</error>
+        </testcase>
+        <testcase name="test_cek_absensi_sudah_absen" file="D:\laragon\www\kbm_app-main\tests\Unit\AbsensiControllerTest.php" line="54" class="Tests\Unit\AbsensiControllerTest" classname="Tests.Unit.AbsensiControllerTest" assertions="0" time="0.000000">
+          <error type="Illuminate\Database\QueryException">Tests\Unit\AbsensiControllerTest::test_cek_absensi_sudah_absen&#13;
+Illuminate\Database\QueryException: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it (Connection: mysql, SQL: select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`)
+&#13;
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:824
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:978
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:957
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:780
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:397
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:343
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:360
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Schema\Builder.php:174
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Migrations\DatabaseMigrationRepository.php:185
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Migrations\Migrator.php:753
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Console\Migrations\FreshCommand.php:67
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Migrations\Migrator.php:666
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Console\Migrations\FreshCommand.php:66
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:36
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\Util.php:43
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:96
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:35
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\Container.php:836
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Console\Command.php:211
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Command\Command.php:318
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Console\Command.php:180
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Application.php:1055
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Application.php:356
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Application.php:195
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Console\Application.php:165
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Console\Kernel.php:426
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Testing\PendingCommand.php:451
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Testing\PendingCommand.php:675
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithConsole.php:87
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\RefreshDatabase.php:119
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\RefreshDatabase.php:84
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\RefreshDatabase.php:25
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithTestCaseLifecycle.php:209
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithTestCaseLifecycle.php:97
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\TestCase.php:63</error>
+        </testcase>
+        <testcase name="test_validasi_koordinat_dalam_radius" file="D:\laragon\www\kbm_app-main\tests\Unit\AbsensiControllerTest.php" line="97" class="Tests\Unit\AbsensiControllerTest" classname="Tests.Unit.AbsensiControllerTest" assertions="0" time="0.000000">
+          <error type="Illuminate\Database\QueryException">Tests\Unit\AbsensiControllerTest::test_validasi_koordinat_dalam_radius&#13;
+Illuminate\Database\QueryException: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it (Connection: mysql, SQL: select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`)
+&#13;
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:824
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:978
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:957
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:780
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:397
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:343
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:360
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Schema\Builder.php:174
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Migrations\DatabaseMigrationRepository.php:185
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Migrations\Migrator.php:753
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Console\Migrations\FreshCommand.php:67
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Migrations\Migrator.php:666
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Console\Migrations\FreshCommand.php:66
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:36
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\Util.php:43
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:96
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:35
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\Container.php:836
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Console\Command.php:211
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Command\Command.php:318
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Console\Command.php:180
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Application.php:1055
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Application.php:356
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Application.php:195
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Console\Application.php:165
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Console\Kernel.php:426
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Testing\PendingCommand.php:451
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Testing\PendingCommand.php:675
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithConsole.php:87
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\RefreshDatabase.php:119
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\RefreshDatabase.php:84
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\RefreshDatabase.php:25
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithTestCaseLifecycle.php:209
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithTestCaseLifecycle.php:97
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\TestCase.php:63</error>
+        </testcase>
+        <testcase name="test_validasi_koordinat_luar_radius" file="D:\laragon\www\kbm_app-main\tests\Unit\AbsensiControllerTest.php" line="128" class="Tests\Unit\AbsensiControllerTest" classname="Tests.Unit.AbsensiControllerTest" assertions="0" time="0.000000">
+          <error type="Illuminate\Database\QueryException">Tests\Unit\AbsensiControllerTest::test_validasi_koordinat_luar_radius&#13;
+Illuminate\Database\QueryException: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it (Connection: mysql, SQL: select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`)
+&#13;
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:824
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:978
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:957
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:780
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:397
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:343
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:360
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Schema\Builder.php:174
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Migrations\DatabaseMigrationRepository.php:185
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Migrations\Migrator.php:753
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Console\Migrations\FreshCommand.php:67
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Migrations\Migrator.php:666
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Console\Migrations\FreshCommand.php:66
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:36
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\Util.php:43
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:96
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:35
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\Container.php:836
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Console\Command.php:211
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Command\Command.php:318
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Console\Command.php:180
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Application.php:1055
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Application.php:356
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Application.php:195
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Console\Application.php:165
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Console\Kernel.php:426
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Testing\PendingCommand.php:451
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Testing\PendingCommand.php:675
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithConsole.php:87
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\RefreshDatabase.php:119
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\RefreshDatabase.php:84
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\RefreshDatabase.php:25
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithTestCaseLifecycle.php:209
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithTestCaseLifecycle.php:97
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\TestCase.php:63</error>
+        </testcase>
+        <testcase name="test_haversine_distance_calculation" file="D:\laragon\www\kbm_app-main\tests\Unit\AbsensiControllerTest.php" line="152" class="Tests\Unit\AbsensiControllerTest" classname="Tests.Unit.AbsensiControllerTest" assertions="0" time="0.000000">
+          <error type="Illuminate\Database\QueryException">Tests\Unit\AbsensiControllerTest::test_haversine_distance_calculation&#13;
+Illuminate\Database\QueryException: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it (Connection: mysql, SQL: select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`)
+&#13;
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:824
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:978
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:957
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:780
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:397
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:343
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:360
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Schema\Builder.php:174
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Migrations\DatabaseMigrationRepository.php:185
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Migrations\Migrator.php:753
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Console\Migrations\FreshCommand.php:67
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Migrations\Migrator.php:666
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Console\Migrations\FreshCommand.php:66
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:36
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\Util.php:43
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:96
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:35
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\Container.php:836
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Console\Command.php:211
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Command\Command.php:318
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Console\Command.php:180
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Application.php:1055
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Application.php:356
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Application.php:195
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Console\Application.php:165
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Console\Kernel.php:426
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Testing\PendingCommand.php:451
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Testing\PendingCommand.php:675
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithConsole.php:87
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\RefreshDatabase.php:119
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\RefreshDatabase.php:84
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\RefreshDatabase.php:25
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithTestCaseLifecycle.php:209
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithTestCaseLifecycle.php:97
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\TestCase.php:63</error>
+        </testcase>
+        <testcase name="test_status_hadir_tepat_waktu" file="D:\laragon\www\kbm_app-main\tests\Unit\AbsensiControllerTest.php" line="171" class="Tests\Unit\AbsensiControllerTest" classname="Tests.Unit.AbsensiControllerTest" assertions="0" time="0.000000">
+          <error type="Illuminate\Database\QueryException">Tests\Unit\AbsensiControllerTest::test_status_hadir_tepat_waktu&#13;
+Illuminate\Database\QueryException: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it (Connection: mysql, SQL: select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`)
+&#13;
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:824
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:978
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:957
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:780
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:397
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:343
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:360
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Schema\Builder.php:174
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Migrations\DatabaseMigrationRepository.php:185
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Migrations\Migrator.php:753
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Console\Migrations\FreshCommand.php:67
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Migrations\Migrator.php:666
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Console\Migrations\FreshCommand.php:66
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:36
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\Util.php:43
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:96
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:35
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\Container.php:836
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Console\Command.php:211
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Command\Command.php:318
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Console\Command.php:180
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Application.php:1055
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Application.php:356
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Application.php:195
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Console\Application.php:165
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Console\Kernel.php:426
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Testing\PendingCommand.php:451
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Testing\PendingCommand.php:675
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithConsole.php:87
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\RefreshDatabase.php:119
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\RefreshDatabase.php:84
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\RefreshDatabase.php:25
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithTestCaseLifecycle.php:209
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithTestCaseLifecycle.php:97
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\TestCase.php:63</error>
+        </testcase>
+        <testcase name="test_status_terlambat" file="D:\laragon\www\kbm_app-main\tests\Unit\AbsensiControllerTest.php" line="184" class="Tests\Unit\AbsensiControllerTest" classname="Tests.Unit.AbsensiControllerTest" assertions="0" time="0.000000">
+          <error type="Illuminate\Database\QueryException">Tests\Unit\AbsensiControllerTest::test_status_terlambat&#13;
+Illuminate\Database\QueryException: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it (Connection: mysql, SQL: select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`)
+&#13;
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:824
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:978
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:957
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:780
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:397
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:343
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:360
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Schema\Builder.php:174
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Migrations\DatabaseMigrationRepository.php:185
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Migrations\Migrator.php:753
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Console\Migrations\FreshCommand.php:67
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Migrations\Migrator.php:666
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Console\Migrations\FreshCommand.php:66
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:36
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\Util.php:43
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:96
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:35
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\Container.php:836
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Console\Command.php:211
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Command\Command.php:318
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Console\Command.php:180
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Application.php:1055
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Application.php:356
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Application.php:195
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Console\Application.php:165
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Console\Kernel.php:426
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Testing\PendingCommand.php:451
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Testing\PendingCommand.php:675
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithConsole.php:87
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\RefreshDatabase.php:119
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\RefreshDatabase.php:84
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\RefreshDatabase.php:25
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithTestCaseLifecycle.php:209
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithTestCaseLifecycle.php:97
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\TestCase.php:63</error>
+        </testcase>
+        <testcase name="test_validasi_kelas_punya_koordinat" file="D:\laragon\www\kbm_app-main\tests\Unit\AbsensiControllerTest.php" line="197" class="Tests\Unit\AbsensiControllerTest" classname="Tests.Unit.AbsensiControllerTest" assertions="0" time="0.000000">
+          <error type="Illuminate\Database\QueryException">Tests\Unit\AbsensiControllerTest::test_validasi_kelas_punya_koordinat&#13;
+Illuminate\Database\QueryException: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it (Connection: mysql, SQL: select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`)
+&#13;
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:824
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:978
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:957
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:780
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:397
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:343
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Connection.php:360
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Schema\Builder.php:174
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Migrations\DatabaseMigrationRepository.php:185
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Migrations\Migrator.php:753
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Console\Migrations\FreshCommand.php:67
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Migrations\Migrator.php:666
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Database\Console\Migrations\FreshCommand.php:66
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:36
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\Util.php:43
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:96
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\BoundMethod.php:35
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Container\Container.php:836
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Console\Command.php:211
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Command\Command.php:318
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Console\Command.php:180
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Application.php:1055
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Application.php:356
+D:\laragon\www\kbm_app-main\vendor\symfony\console\Application.php:195
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Console\Application.php:165
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Console\Kernel.php:426
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Testing\PendingCommand.php:451
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Testing\PendingCommand.php:675
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithConsole.php:87
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\RefreshDatabase.php:119
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\RefreshDatabase.php:84
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\RefreshDatabase.php:25
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithTestCaseLifecycle.php:209
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithTestCaseLifecycle.php:97
+D:\laragon\www\kbm_app-main\vendor\laravel\framework\src\Illuminate\Foundation\Testing\TestCase.php:63</error>
+        </testcase>
+      </testsuite>
+      <testsuite name="Tests\Unit\HaversineServiceTest" file="D:\laragon\www\kbm_app-main\tests\Unit\HaversineServiceTest.php" tests="7" assertions="15" errors="0" failures="0" skipped="0" time="0.036575">
+        <testcase name="test_calculate_distance_between_two_points" file="D:\laragon\www\kbm_app-main\tests\Unit\HaversineServiceTest.php" line="13" class="Tests\Unit\HaversineServiceTest" classname="Tests.Unit.HaversineServiceTest" assertions="2" time="0.032430"/>
+        <testcase name="test_zero_distance_for_same_coordinates" file="D:\laragon\www\kbm_app-main\tests\Unit\HaversineServiceTest.php" line="33" class="Tests\Unit\HaversineServiceTest" classname="Tests.Unit.HaversineServiceTest" assertions="1" time="0.001088"/>
+        <testcase name="test_is_within_radius_true" file="D:\laragon\www\kbm_app-main\tests\Unit\HaversineServiceTest.php" line="46" class="Tests\Unit\HaversineServiceTest" classname="Tests.Unit.HaversineServiceTest" assertions="1" time="0.000877"/>
+        <testcase name="test_is_within_radius_false" file="D:\laragon\www\kbm_app-main\tests\Unit\HaversineServiceTest.php" line="64" class="Tests\Unit\HaversineServiceTest" classname="Tests.Unit.HaversineServiceTest" assertions="1" time="0.000763"/>
+        <testcase name="test_validate_geofencing" file="D:\laragon\www\kbm_app-main\tests\Unit\HaversineServiceTest.php" line="82" class="Tests\Unit\HaversineServiceTest" classname="Tests.Unit.HaversineServiceTest" assertions="6" time="0.001153"/>
+        <testcase name="test_short_distance_in_meters" file="D:\laragon\www\kbm_app-main\tests\Unit\HaversineServiceTest.php" line="106" class="Tests\Unit\HaversineServiceTest" classname="Tests.Unit.HaversineServiceTest" assertions="2" time="0.000142"/>
+        <testcase name="test_calculation_precision" file="D:\laragon\www\kbm_app-main\tests\Unit\HaversineServiceTest.php" line="124" class="Tests\Unit\HaversineServiceTest" classname="Tests.Unit.HaversineServiceTest" assertions="2" time="0.000121"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,2843 @@
+SISTEM MONITORING KEGIATAN BELAJAR MENGAJAR 
+BERBASIS WEBSITE DENGAN METODE GEOFENCING DAN QR 
+CODE MENGGUNAKAN ALGORITMA HAVERSINE 
+(Studi Kasus : SMK Negeri Kasomalang) 
+ 
+ 
+ 
+PROPOSAL SKRIPSI 
+ 
+ 
+ 
+AHMAD SOLEHUDIN 
+22552011326 
+ 
+ 
+ 
+ 
+ 
+PROGRAM SARJANA DEPARTEMEN TEKNIK INFORMATIKA 
+FAKULTAS INDUSTRI KREATIF UNIVERSITAS TEKNOLOGI BANDUNG 
+JANUARI 2026
+
+Lembar Pengesahan 
+SEMINAR PROPOSAL SKRIPSI 
+ 
+SISTEM MONITORING KEGIATAN BELAJAR MENGAJAR BERBASIS 
+WEBSITE DENGAN METODE GEOFENCING DAN QR CODE 
+MENGGUNAKAN ALGORITMA HAVERSINE 
+(Studi Kasus : SMK Negeri Kasomalang) 
+ 
+ 
+ 
+Diajukan sebagai salah satu syarat untuk mencapai gelar Sarjana 
+ 
+ 
+AHMAD SOLEHUDIN 
+22552011326 
+ 
+ 
+ 
+Pembimbing I 
+ 
+ 
+ 
+ 
+(Iis Ismawati, S.Kom., M.Kom.) 
+Kepala Departemen Teknik Informatika 
+ 
+ 
+ 
+ 
+(Eka Hidayat, M.Kom.) 
+ 
+ 
+ 
+ 
+ 
+PROGRAM SARJANA DEPARTEMEN TEKNIK INFORMATIKA 
+FAKULTAS INDUSTRI KREATIF UNIVERSITAS TEKNOLOGI BANDUNG 
+JANUARI 2026
+
+iii 
+ 
+KATA PENGANTAR 
+ 
+Alhamdulillah, segala puji syukur penulis panjatkan kehadirat Allah SWT karena 
+atas limpahan rahmat dan hidayah-Nya penulis dapat menyelesaikan Skripsi dengan judul 
+‚ÄúSISTEM MONITORING KEGIATAN BELAJAR MENGAJAR BERBASIS WEBSITE 
+DENGAN METODE GEOFENCING DAN QR CODE MENGGUNAKAN 
+ALGORITMA HAVERSINE (Studi Kasus: SMK Negeri Kasomalang)‚Äù. Tujuan 
+penulisan Skripsi ini yaitu untuk memenuhi salah satu syarat kelulusan jenjang 
+pendidikan S-1 Departemen Teknik Industri, Fakultas Industri Kreatif Universitas 
+Teknologi Bandung. 
+Dalam penelitian ini, penulis banyak mendapatkan bimbingan, kritik, saran, dan 
+motivasi yang sangat besar dari berbagai pihak. Oleh karena itu, penulis mengucapkan 
+terima kasih kepada: 
+1. Bapak Dr. Muchammad Naseer, S. Kom., M.T. selaku Rektor Universitas Teknologi 
+Bandung. 
+2. Ibu Dr. Rina Indrayani, S.E., M.M. Sebagai Wakil Rektor Bidang Pembelajaran dan 
+Kemahasiswaan Universitas Teknologi Bandung. 
+3. Ibu Rika Andriyanti Dinata, S.T., M.T. Selaku Dekan Fakultas Industri Kreatif. 
+4. Bapak Eka Hidayat, M.Kom. Selaku Kepala Departemen Teknik Informatika. 
+5. Ibu Iis Ismawati, S.Kom., M.Kom. Selaku Dosen Pembimbing satu yang telah 
+memberikan arahan, bimbingan, dan saran yang membantu dalam proses penyusunan 
+penelitian skripsi ini. 
+Penulis menyadari bahwa penulisan Skripsi ini masih jauh dari kesempurnaan. 
+Dengan segenap kerendahan hati, penulis berharap semoga segala kekurangan yang ada 
+pada Skripsi ini dapat dijadikan bahan pembelajaran untuk penelitian yang lebih baik 
+dimasa yang akan datang. 
+ 
+Tempat, Tanggal Bulan Tahun 
+AHMAD SOLEHUDIN 
+22552011326
+
+iv 
+ 
+DAFTAR ISI 
+ 
+ 
+KATA PENGANTAR ..................................................................................................... iii 
+DAFTAR ISI ................................................................................................................... iv 
+DAFTAR TABEL ........................................................................................................... vi 
+DAFTAR GAMBAR ...................................................................................................... vii 
+DAFTAR LAMPIRAN ................................................................................................... ix 
+BAB I PENDAHULUAN ................................................................................................ 1 
+1.1 Latar Belakang .................................................................................................. 1 
+1.2 Rumusan Masalah ............................................................................................ 2 
+1.3 Tujuan Penelitian .............................................................................................. 2 
+1.4 Ruang Lingkup ................................................................................................. 3 
+1.5 Manfaat Penelitian ............................................................................................ 3 
+1.6 Sistematika Penulisan ....................................................................................... 4 
+BAB II .............................................................................................................................. 5 
+TINJAUAN PUSTAKA ................................................................................................... 5 
+2.1 Landasan Teori ................................................................................................. 5 
+2.1.1 Sistem ........................................................................................................... 5 
+2.1.2 Monitoring .................................................................................................... 5 
+2.1.3 Web ............................................................................................................... 5 
+2.1.4 Kegiatan Belajar Mengajar (KBM) .............................................................. 5 
+2.1.5 Global Positioning System (GPS)................................................................. 6 
+2.1.6 Geofencing .................................................................................................... 6 
+2.1.7 Algoritma Haversine .................................................................................... 6 
+2.1.8 Quick Response Code (QR Code) ................................................................ 8 
+2.1.9 HyperText Markup Language (HTML) ........................................................ 8 
+2.1.10 Hypertext Prepocessor (PHP) .................................................................. 8 
+2.1.11 Cascading Style Sheel (CSS) .................................................................... 8 
+2.1.12 JavaScript ................................................................................................. 9 
+2.1.13 Laravel ...................................................................................................... 9 
+2.1.14 Laragon ..................................................................................................... 9 
+2.1.15 Database.................................................................................................... 9 
+2.1.16 MySql ..................................................................................................... 10
+
+v 
+ 
+2.1.17 Pengujian Alpha ...................................................................................... 10 
+2.1.18 Pengujian Beta ........................................................................................ 10 
+2.1.19 Black-Box Testing ................................................................................... 11 
+2.1.20 Unified Modeling Language (UML) ...................................................... 11 
+2.1.21 Extreme Programing .............................................................................. 15 
+2.1.22 Metode Kualitatif .................................................................................... 17 
+2.2 Penelitian Terdahulu ....................................................................................... 18 
+BAB III ANALISIS DAN PERANCANGAN ............................................................... 24 
+3.1 Metode Penelitian ........................................................................................... 24 
+3.2 Teknik Pengumpulan Data ............................................................................. 24 
+3.2.1 Studi Literatur ............................................................................................. 24 
+3.2.2 Observasi .................................................................................................... 24 
+3.2.3 Wawancara ................................................................................................. 24 
+3.3 Metode Pengembangan Sistem ....................................................................... 24 
+3.3.1 Planning (Perencanaan) .............................................................................. 25 
+3.3.2 Desain (Perancangan) ................................................................................. 33 
+3.3.3 Coding (Pengkodean) ................................................................................. 55 
+3.3.4 Testing (Pengujian) ..................................................................................... 55 
+BAB IV ........................................................................................................................... 56 
+JADWAL KERJA .......................................................................................................... 56 
+DAFTAR PUSTAKA ..................................................................................................... 58 
+LAMPIRAN ................................................................................................................... lxi
+
+vi 
+ 
+DAFTAR TABEL 
+Table 2.1: Simbol  use case diagram ............................................................................. 11 
+Table 2.2: Simbol Activity Diagram ............................................................................... 12 
+Table 2.3: Simbol Sequence Diagram ............................................................................ 13 
+Table 2.4: Simbol class digram ...................................................................................... 14 
+Table 2.5: Penelitian terdahulu ....................................................................................... 18 
+Tabel 3. 1 Analisa Pengguna .......................................................................................... 26 
+Tabel 3. 2 Hak Akses Admin ......................................................................................... 26 
+Tabel 3. 3 Hak Akses Guru ............................................................................................ 27 
+Tabel 3.4 Iterasi Pertama ................................................................................................ 28 
+Tabel 3.5 Iterasi Kedua ................................................................................................... 29 
+Tabel 3.6 Kebutuhan Fungsional .................................................................................... 29 
+Tabel 3.7 Tabel Analisis Kebutuhan Non Fungsional .................................................... 31 
+Tabel 3.8 Use Case Scenario Login ............................................................................... 35 
+Tabel 3.9 Use Case Scenario Mengelola Data Master ................................................... 35 
+Tabel 3.10 Use Case Scenario Mengelola Jadwal Pelajaran.......................................... 36 
+Tabel 3.11 Use Case Scenario Mengelola Master KBM ............................................... 37 
+Tabel 3.12 Use Case Scenario Monitoring KBM dan Laporan ..................................... 38 
+Tabel 3.13 Use Case Scenario Melihat Jadwal dan Riwayat ......................................... 39 
+Tabel 3.14 Use Case Scenario Melakukan Absensi ....................................................... 40 
+Tabel 3.15 Use Case Scenario Input Agenda KBM ....................................................... 41 
+Tabel 3.16 Use Case Scenario Input Rekap Presensi Siswa .......................................... 42
+
+vii 
+ 
+DAFTAR GAMBAR 
+Gambar 2 1 Extreme Programming ................................................................................ 16 
+Gambar 3.1 Sistem Berjalan ........................................................................................... 25 
+Gambar 3.2 Gambaran Umum Sistem ............................................................................ 27 
+Gambar 3.3 Use Case Diagram ...................................................................................... 33 
+Gambar 3.4 Activity Diagram Login .............................................................................. 43 
+ Gambar 3.5 Activity Diagram Mengelola Data Master ................................................. 44 
+Gambar 3.6 Activity Diagram Kelola Jadwal Pelajaran ................................................. 44 
+Gambar 3.7 Activity Diagram Mengelola Master KBM ................................................ 45 
+Gambar 3.8 Activity Diagram Monitoring KBM dan Laporan ...................................... 45 
+Gambar 3.9 Activity Diagram Melakukan Scan Absensi ............................................... 45 
+Gambar 3.10 Activity Diagram Melihat Jadwal dan Riwayat ........................................ 46 
+Gambar 3.11 Activity Diagram Input Agenda KBM ...................................................... 46 
+Gambar 3.12 Activity Diagram Input Rekap Absensi Siswa ......................................... 47 
+Gambar 3.13 Sequence Diagram Login ......................................................................... 48 
+Gambar 3.14 Sequence Diagram Mengelola Data Master ............................................. 48 
+Gambar 3 15 Sequence Diagram Mengelola Jadwal Pelajaran ...................................... 48 
+Gambar 3.16 Sequence Diagram Mengelola Master KBM ........................................... 49 
+Gambar 3.17 Sequence Diagram Monitoring KBM dan Laporan ................................. 49 
+Gambar 3.18 Sequence Diagram Melakukan Scan Absensi .......................................... 49 
+Gambar 3.19 Sequence Diagram Melihat Jadwal dan Riwayat .................................... 50 
+Gambar 3.20 Sequence Diagram Input Agenda KBM ................................................... 50 
+Gambar 3.21 Sequence Diagram Rekap Absensi Siswa ................................................ 50 
+Gambar 3.22 Class Diagram .......................................................................................... 51 
+Gambar 3.23 Rancangan Antarmuka Halaman Login .................................................... 52 
+Gambar 3.24 Antarmuka Mengelola Data Master.......................................................... 52 
+Gambar 3.25 Antarmuka Kelola Jadwal Pelajaran ......................................................... 52 
+Gambar 3.26 Antarmuka Mengelola Master KBM ........................................................ 53 
+Gambar 3.27 Antarmuka Monitoring KBM dan Laporan .............................................. 53 
+Gambar 3.28 Antarmuka Melakukan Scan Absensi ....................................................... 53 
+Gambar 3.29 Antarmuka Melihat Jadwal dan Riwayat .................................................. 53 
+Gambar 3.30 Antarmuka Input Agenda KBM ............................................................... 54
+
+viii 
+ 
+Gambar 3.31 Antarmuka Input Rekap Absensi Siswa ................................................... 54
+
+ix 
+ 
+DAFTAR LAMPIRAN 
+ 
+Lampiran  1 Surat Permohonan Izin Penelitian .............................................................. lxi 
+Lampiran  2 Surat Permohonan Izin Wawancara .......................................................... lxii 
+Lampiran  3 Surat Balasan Permohonan Izin Penelitian .............................................. lxiii 
+Lampiran  4 Transkrip Wawancara 1 (1)...................................................................... lxiv 
+Lampiran  5 Transkrip Wawancara 1 (2)....................................................................... lxv 
+Lampiran  6 Transkrip Wawancara 1 (3)...................................................................... lxvi 
+Lampiran  7 Dokumentasi ........................................................................................... lxvii
+
+1 
+BAB I 
+PENDAHULUAN 
+1.1   Latar Belakang 
+Perkembangan Teknologi Informasi yang masif saat ini telah mengubah paradigma 
+pengelolaan administrasi di berbagai sektor, termasuk instansi pendidikan. Pemanfaatan 
+teknologi digital kini menjadi kebutuhan fundamental untuk menjamin efektivitas 
+operasional sekolah demi menjaga kontinuitas proses pembelajaran, menggantikan 
+metode konvensional yang rentan terhadap human error. Tuntutan terhadap ketersediaan 
+informasi yang akurat, realtime, dan terintegrasi mendorong institusi pendidikan untuk 
+berinovasi, khususnya dalam manajemen kepegawaian tenaga pendidik yang berdampak 
+langsung pada prestasi siswa. Dalam arsitektur sistem kehadiran digital, aspek validasi 
+data fisik menjadi komponen krusial yang sering kali melibatkan penggunaan teknologi 
+Quick Response (QR) Code dan Geofencing. Secara teknis, QR Code merupakan kode 
+matriks dua dimensi yang mampu menyimpan informasi untuk otentikasi identitas secara 
+cepat dan contactless. Sementara itu, Geofencing adalah teknologi berbasis lokasi yang 
+bekerja dengan mendefinisikan batasan virtual (radius) pada koordinat geografis dunia 
+nyata. Secara konseptual, integrasi kedua teknologi ini memungkinkan sebuah sistem 
+untuk melakukan verifikasi ganda, yakni memastikan keabsahan identitas pengguna 
+sekaligus memvalidasi posisi fisik pengguna dalam parameter lokasi yang telah 
+ditentukan. 
+SMK Negeri Kasomalang, sebagai salah satu sekolah kejuruan yang berupaya 
+berinovasi dalam bidang teknologi informasi, menghadapi tantangan dalam monitoring 
+Kegiatan Belajar Mengajar (KBM) dan kehadiran guru. Berdasarkan hasil wawancara 
+dengan Bapak Dani Setiawan, S.Kom., ditemukan bahwa belum tersedia sistem 
+monitoring yang terkomputerisasi secara terpadu di sekolah. Proses pencatatan kehadiran 
+dan pelaksanaan KBM masih dilakukan secara manual, yang menimbulkan berbagai isu, 
+seperti keterlambatan laporan, kesulitan memantau kedisiplinan guru di kelas, 
+memonitoring kegiatan pembelajaran, dan capaian pembelajaran. Kondisi ini menyoroti 
+kebutuhan mendesak akan sebuah sistem yang dapat menyajikan data aktivitas guru 
+secara realtime dan terintegrasi untuk menjamin kualitas layanan pendidikan.
+
+2 
+ 
+ 
+Oleh karena itu, tujuan utama dari penelitian ini adalah merancang dan membangun 
+Sistem Monitoring KBM Berbasis Website dengan Metode Geofencing dan QR Code. 
+Sistem ini menawarkan solusi komprehensif dengan mentransformasi proses administrasi 
+manual menjadi sistem digital yang terintegrasi. Dalam penerapannya, validasi lokasi 
+kehadiran fisik guru di sekolah akan dihitung menggunakan Algoritma Haversine melalui 
+pemindaian QR Code. Lebih dari sekadar memvalidasi kehadiran, sistem ini dirancang 
+untuk mendigitalisasi pencatatan aktivitas KBM, seperti penginputan agenda harian 
+kelas, rekap kehadiran siswa, serta validasi kesesuaian materi yang diajarkan dengan 
+rencana pembelajaran dan capaian pembelajaran. Dengan memanfaatkan teknologi web 
+ini, data kehadiran fisik dan aktivitas KBM guru dapat ditampilkan secara realtime 
+melalui dashboard. Hal ini tidak hanya mempermudah pihak sekolah dalam memantau 
+kedisiplinan guru, tetapi juga mempermudah evaluasi kualitas dan standar ketercapaian 
+pembelajaran secara efisien dan akurat. 
+ 
+1.2 Rumusan Masalah 
+Adapun rumusan masalah yang telah tersusun dan bedasarkan latar belakang yang 
+telah diuraikan, antara lain: 
+1. Bagaimana membangun Sistem Monitoring KBM berbasis website untuk 
+mengatasi kendala dan ketidaktepatan data yang disebabkan oleh proses 
+administrasi manual di SMK Negeri Kasomalang? 
+2. Bagaimana mekanisme validasi lokasi menggunakan integrasi QR Code dan 
+Geofencing dengan Algoritma Haversine diterapkan untuk menjamin keabsahan 
+kehadiran fisik guru di area sekolah? 
+3. Bagaimana kemampuan sistem dalam menyajikan data aktivitas KBM secara 
+realtime dan terintegrasi guna mendukung efisiensi pengawasan kedisiplinan 
+guru? 
+ 
+1.3 Tujuan Penelitian 
+Adapun tujuan dari dilakukan penelitian ini adalah: 
+1. Membangun dan mengimplementasikan Sistem Monitoring KBM berbasis 
+website sebagai solusi untuk menanggulangi masalah ketidaktepatan data dan 
+keterlambatan laporan administrasi di SMK Negeri Kasomalang.
+
+3 
+ 
+ 
+2. Menerapkan mekanisme validasi lokasi melalui integrasi QR Code dan 
+Geofencing dengan perhitungan Algoritma Haversine untuk memastikan data 
+kehadiran guru yang terekam adalah valid dan presisi. 
+3. Menghasilkan sistem yang mampu menyajikan informasi aktivitas KBM secara 
+realtime dan terintegrasi, sehingga memudahkan pihak sekolah dalam melakukan 
+pengawasan dan evaluasi kedisiplinan. 
+ 
+1.4 Ruang Lingkup 
+Agar penelitian ini berjalan secara terarah dan fokus, maka ruang lingkup penelitian 
+dibatasi pada hal-hal berikut: 
+1. Sistem monitoring ini hanya mencakup kegiatan belajar mengajar di smk SMK 
+Negeri Kasomalang yang meliputi kehadiran guru di kelas, pembelajaran, 
+penjadwalan, dan capaian pembelajaran. 
+2. Sistem monitoring ini dibuat dengan menggunakan framework Laravel dan 
+database Mysql. 
+3. Sistem monitoring ini hanya untuk SMK Negeri Kasomalang. 
+4. Sistem monitoring di buat berbasis website. 
+5. Tidak membahas keamanan sistem pada aplikasi realtime monitoring. 
+ 
+1.5 Manfaat Penelitian 
+Adapun manfaat yang di capai pada penelitian objek kali ini adalah: 
+1. Bagi Penulis: 
+Penelitian ini memberikan pengalaman langsung dalam merancang, 
+membangun, dan menerapkan sistem informasi berbasis web, sehingga dapat 
+menambah wawasan dan kemampuan penulis dalam bidang teknologi informasi, 
+khususnya pada pengembangan sistem absensi digital yang efisien dan akurat. 
+2. Bagi Pembaca: 
+Hasil penelitian ini diharapkan dapat menjadi referensi dan sumber 
+pengetahuan bagi pembaca yang ingin mempelajari atau mengembangkan sistem 
+monitoring KBM berbasis website. Selain itu, penelitian ini juga memberikan 
+gambaran tentang pentingnya digitalisasi dalam monitoring kehadiran kegiatan 
+belajar mengajar. 
+3. Bagi SMK Negeri Kasomalang:
+
+4 
+ 
+ 
+Penelitian ini bermanfaat untuk membantu pihak sekolah dalam 
+meningkatkan efektivitas monitoring kehadiran guru melalui sistem monitoring 
+berbasis web, sehingga proses pencatatan, pelaporan, dan pemantauan kehadiran 
+dapat dilakukan secara realtime dan lebih akurat. 
+ 
+1.6 Sistematika Penulisan 
+Sistematika penulisan skripsi ini terbagi menjadi lima bab penyajian, untuk 
+memberikan gambaran umum tentang penelitian yang dijalankan. Adapun isi dari bab 
+tersebut adalah: 
+1. BAB I PENDAHULUAN 
+Pada bab ini menejelaskan pokok persoalan antara lain latar belakang, 
+rumusan masalah, tujuan penelitian, manfaat penelitian, ruang lingkup penelitian, 
+dan sistematika penulisan. 
+2. BAB II TINJAUAN PUSTAKA 
+Pada bab ini menjelaskan tentang teori-teori dasar pendukung dan 
+penelitian terdahulu yang berkaitan dengan pembuatan sistem monitoring dan 
+analisis pola kunjungan wisatawan. Pada landasan teori ini dibahas tentang 
+analisis penyusunan dari sistem yang akan dibuat. 
+3. BAB III ANALISIS DAN PERANCANGAN SISTEM 
+Pada bab ini menjelaskan tentang analisis pengumpulan data, perancangan 
+sistem monitoring dan analisis pola kunjungan wisatawan yang dilakukan 
+berdasarkan metode penelitian yang digunakan. 
+4. BAB IV JADWAL KERJA 
+Menjelaskan perencanaan waktu pelaksanaan penelitian dan 
+pembangunan sistem, yang mencakup pembagian tahapan kegiatan, estimasi 
+waktu pengerjaan, serta jadwal pelaksanaan penelitian secara keseluruhan.
+
+5 
+BAB II 
+TINJAUAN PUSTAKA 
+ 
+2.1 Landasan Teori 
+2.1.1 Sistem 
+Sistem  adalah  suatu  kesatuan  yang  terdiri dari komponen-komponen yang saling 
+berhubungan dan bekerja sama untuk mencapai tujuan  tertentu. Sistem  juga  kumpulan  
+bagian-bagian yang saling terkait dan membentuk suatu kesatuan  untuk  melakukan  
+fungsi  atau  tujuan tertentu(1). 
+2.1.2 Monitoring 
+Monitoring  adalah   suatu   proses   pemantauan   yang melibatkan kesadaran 
+terhadap informasi yang diinginkan. Dalam tingkat yang lebih tinggi, kegiatan  
+monitoring dilakukan  untuk  melakukan  pengukuran  berulang  dalam jangka  waktu  
+tertentu,  yang  mencerminkan  pergerakan menuju  atau  menjauhi  suatu  tujuan.  Tujuan  
+dari monitoring adalah memberikan informasi tentang status dan  kecenderungan  hasil  
+pengukuran  serta  evaluasi  yang dilakukan secara berkala(2). 
+ 
+2.1.3 Web 
+Website atau situs dapat diartikan sebagai kumpulan halaman-halaman yang 
+digunakan untuk menampilkan informasi teks, gambar diam atau gerak, animasi, suara, 
+dan atau gabungan dari semuanya baik yang bersifat dinamis yang membentuk satu 
+rangkaian bangunan yang saling terkait, yang masing-masing dihubungkan dengan 
+jaringan-jaringan halaman. Hubungan antara satu halaman web dengan halaman web 
+lainnya disebut hyperlink, sedangkan teks yang dijadikan media penghubung disebut 
+hypertext(3). 
+ 
+2.1.4 Kegiatan Belajar Mengajar (KBM) 
+Kegiatan  Belajar  Mengajar  (KBM)  adalah  proses  di mana  guru  dan  murid  
+berinteraksi secara saling memengaruhi satu sama lain. KBM merupakan upaya 
+penyampaian  pengetahuan  yang  dilakukan  oleh pendidik  kepada  murid,  baik  dalam  
+konteks  formal maupun  nonformal. Dalam  KBM,  guru memainkan berbagai peran, 
+termasuk sebagai pengajar, pemimpin kelas, pengatur lingkungan, pembimbing, 
+partisipan,  perencana,  pengawas,  evaluator,  dan konselor. Kegiatan  belajar mengajar
+
+6 
+ 
+menjadi inti dari pelaksanaan kurikulum, dan keberhasilannya  sangat  dipengaruhi  oleh  
+berbagai faktor, terutama oleh interaksi antara guru dan murid itu sendiri(4). 
+ 
+2.1.5 Global Positioning System (GPS) 
+GPS (Global Positioning System) adalah sebuah alat atau sistem yang dapat 
+memberikan sebuah informasi mengenai tata letak atau keberadaan seseorang yang ada 
+di permukaan bumi. GPS adalah sistem untuk menentukan letak di permukaan bumi 
+dengan bantuan penyelarasan (synchronization) sinyal satelit. Sistem ini menggunakan 
+24 satelit yang mengirimkan sinyal gelombang mikro ke Bumi. Sinyal ini diterima oleh 
+alat penerima di permukaan, dan digunakan untuk menentukan letak, kecepatan, arah, dan 
+waktu(5). 
+GPS adalah teknologi berbasis satelit yang memungkinkan pengguna untuk 
+menentukan lokasi mereka dengan akurasi tinggi. GPS telah digunakan dalam berbagai 
+bidang termasuk transportasi, navigasi, dan sistem pemantauan. Dalam konteks 
+pendidikan, GPS dapat dimanfaatkan untuk sistem absensi berbasis lokasi guna 
+memastikan keberadaan individu pada titik yang telah ditentukan(6). 
+ 
+2.1.6 Geofencing 
+Teknologi berbasis lokasi yang disebut Geofencing memungkinkan sistem untuk 
+menetapkan batas virtual atau area tertentu di sekitar tempat fisik yang telah ditentukan 
+sebelumnya. Melalui penggunaan Geofencing, sistem akan secara otomatis 
+memverifikasi bahwa pengguna berada di wilayah yang diizinkan, seperti kantor atau 
+tempat kerja tertentu(7). 
+ 
+2.1.7 Algoritma Haversine 
+Rumus Haversine merupakan persamaan penting pada sistem navigasi yang 
+digunakan untuk menghitung jarak terpendek diantara dua tempat, seperti pada bola 
+berdasarkan garis bujur dan garis lintang. Rumus ini pertama kali ditemukan oleh Jamez 
+Andrew pada 1805 dan pertama kali digunakan oleh Josef de Mendoza y Ros pada 1801. 
+Prof. James Inman menciptakan kata haversine pada tahun 1835. Dalam studinya tentang 
+‚ÄúPrincipal Problems of Maritime Astronomy‚Äù (Proc. Royal Soc, 22 Des. 1796), Josef de 
+Mendoza y Ros menggunakan haversine untuk pertama kalinya. Haversine untuk
+
+7 
+ 
+menentukan jarak antar bintang. Rumus Haversine merupakan persamaan navigasi yang 
+menghitung jarak melingkar diantara dua tempat di permukaan bola (bumi) menurut garis 
+bujur dan garis lintang. Rumus Haversine adalah teknik untuk menghitung jarak antara 
+dua tempat dengan asumsi bumi adalah permukaan datar dengan berbagai tingkat 
+kelengkungan. Penerapan rumus ini mengandaikan pengabaian efek ellipsoidal, yang 
+relatif akurat untuk memprediksi tingginya bukit dan dalamnya lembah di permukaan 
+bumi(8). 
+Algoritma Haversine merupakan metode yang digunakan untuk menentukan jarak 
+antara tempat-tempat di permukaan bumi. Untuk mengetahui seberapa jauh lokasi A dan 
+B dengan menggunakan garis lintang (longitude) dan garis bujur (lattitude) pada 
+permukaan bola (bumi). Algoritma Haversine dalam absensi biasanya digunakan untuk 
+menentukan alamat lokasi dengan lokasi karyawan. Ketika seorang karyawan melakukan 
+absensi, maka alamat mereka pada saat absensi akan dicatat(7). 
+Algoritma Haversine sering digunakan dalam aplikasi navigasi, pemetaan, dan 
+logistik untuk menentukan jarak antar dua lokasi geografis. Ini juga digunakan dalam 
+aplikasi seperti aplikasi pemesanan taksi, aplikasi pencarian properti, dan aplikasi 
+geolokasi lainnya untuk menentukan jarak antar dua titik dan mengoptimalkan rute(9). 
+Algoritma Haversine digunakan untuk menghitung jarak antara titik di permukaan 
+bumi menggunakan garis lintang (longitude) dan garis bujur (latitude) sebagai variabel 
+inputan. Haversine formula adalah persamaan penting pada navigasi, memberikan jarak 
+lingkaran besar antara dua titik pada permukaan bola (bumi). berdasarkan bujur dan 
+lintang. Dengan mengasumsikan bahwa bumi berbentuk bulat sempurna dengan jari-jari 
+R 6.367, 45 km, dan lokasi dari 2 titik di koordinant bola (lintang dan bujur) masing-
+masing adalah lon1, lat1, dan lon2, lat2(10). 
+ 
+Rumus Haversine: 
+Ì†µÌªº= Ì†µÌ±†Ì†µÌ±ñÌ†µÌ±õ
+2 
+(
+‚àÜ‚àÖ
+2
+)+cos(‚àÖ
+1) .cos(‚àÖ
+2) .  Ì†µÌ±†Ì†µÌ±ñÌ†µÌ±õ
+2
+ (
+‚àÜÌ†µÌºÜ
+2
+)   
+&#3627408464;=2 .atan2 (‚àöÌ†µÌ±é, ‚àö1‚àíÌ†µÌ±é  )  
+&#3627408465;=Ì†µÌ±Ö .&#3627408464; 
+[2.1] 
+ 
+ 
+Keterangan: 
+‚àÖ
+1, ‚àÖ
+2 = Latitude (Garis Lintang) dari koordinat asal dan tujuan (dalam satuan radian)
+
+8 
+ 
+Œî‚àÖ = Selisih latitude (‚àÖ
+1‚àí ‚àÖ
+2)  
+‚àÜÌ†µÌºÜ = Selisih longitude/garis bujur (Ì†µÌºÜ
+2‚àí Ì†µÌºÜ
+1) 
+Ì†µÌ±Ö = Radius Bumi (sekitar 6.371 km) 
+&#3627408465; = Jarak akhir antara dua titik 
+ 
+2.1.8 Quick Response Code (QR Code) 
+QR Code adalah teknik yang mengubah data tertulis menjadi kode 2 dimensi yang 
+dicetak ke media yang lebih ringkas. QR Code adalah barcode 2 dimensi yang pertama 
+kali diperkenalkan oleh perusahaan Jepang Denso-Wave pada tahun 1994. Barcode ini 
+pertama kali digunakan untuk pengumpulan data inventaris produksi suku cadang 
+kendaraan dan sekarang digunakan di berbagai bidang. QR merupakan singkatan dari 
+Quick Response karena ditujukan untuk menerjemahkan konten dengan cepat. QR Code 
+adalah pengembangan dari barcode satu dimensi, dan merupakan salah satu jenis barcode 
+yang dapat dibaca menggunakan kamera ponsel(11). 
+ 
+2.1.9 HyperText Markup Language (HTML) 
+Hypertext Markup Language (HTML) merupakan bahasa pemrograman yang 
+dikenal oleh browser untuk menampilkan berbagai informasi lebih menarik di halaman 
+web melalui sebuah web browser(3). 
+ 
+2.1.10 Hypertext Prepocessor (PHP) 
+Hypertext Preprocessor (PHP) adalah bahasa pemrograman web server-side dan 
+bersifat open source. Script PHP terintegrasi dengan HTML dan ada pada sisi server. 
+Kegunaan PHP adalah untuk membuat Website Dinamis. Website Dinamis adalah 
+Website yang dapat diubah atau diupdate oleh pengguna secara langsung melalui browser. 
+PHP memudahkan pengguna dalam berinteraksi dengan Website secara langsung(5). 
+ 
+2.1.11 Cascading Style Sheel (CSS) 
+Cascading Style Sheet (CSS) merupakan bahasa pemrograman web yang digunakan 
+untuk mengatur konten dalam sebuah halaman web yang ditulis dalam bahasa markup 
+agar halaman web tersebut lebih menarik dan terstruktur(3).
+
+9 
+ 
+2.1.12 JavaScript 
+Javascript adalah bahasa yang berbentuk kumpulan script yang pada fungsinya 
+berjalan pada suatu dokumen HTML, sepanjang sejarah internet bahasa ini adalah bahasa 
+script pertama untuk web. Bahasa ini adalah bahasa pemrograman untuk memberikan 
+kemampuan tambahan terhadap bahasa HTML dengan mengijinkan pengeksekusian 
+perintah perintah di sisi user, yang artinya di sisi browser bukan di sisi server web. 
+Javascript bergantung kepada browser (navigator) yang memanggil halaman web yang 
+berisi script-script dari Javascript dan tentu saja terselip di dalam dokumen HTML(3). 
+ 
+2.1.13 Laravel 
+Laravel  adalah  sebuah  framework berbasis PHP yang bersifat open-source dan 
+menggunakan pendekatan Model-View-Controller (MVC) untuk mempermudah proses 
+pengembangan     aplikasi     web.     Laravel menyediakan   berbagai   fitur   bawaan   
+seperti routing,    autentikasi,    manajemen    database melalui Eloquent ORM, serta 
+sistem templating bernama Blade. Dengan adanya fitur-fitur tersebut, Laravel     
+memungkinkan proses pengembangan   sistem   menjadi   lebih   cepat, terstruktur, dan 
+efisien(1). 
+ 
+2.1.14 Laragon 
+Laragon adalah perangkat lunak yang bersifat open source (terbuka) yang dapat 
+mendukung banyak sekali sistem operasi di mana Laragon bertugas sebagai server virtual 
+atau sering disebut sebagai localhost. Selain itu, Laragon adalah perangkat lunak gratis 
+yang mencakup beberapa sistem operasi sebagai localhost atau server mandiri. Laragon 
+menyediakan banyak layanan, alat, dan fitur termasuk Apache, PHP Server, 
+PhpMyAdmin, MySQL, Memcached, Redis, Composer(12). 
+ 
+2.1.15 Database 
+Secara umum, basis data adalah kumpulan catatan atau potongan informasi yang 
+memiliki struktur tertentu. Struktur tersebut dinamakan skema, yaitu gambaran tentang 
+jenis data yang disimpan dan hubungan antar bagian data tersebut. Untuk mengatur skema 
+ini, digunakan model basis data. Model yang paling banyak digunakan saat ini adalah 
+model relasional, di mana data diatur dalam bentuk tabel-tabel yang saling terhubung.
+
+10 
+ 
+Masing-masing tabel memiliki baris dan kolom, dan hubungan antar tabel biasanya 
+ditunjukkan melalui nilai yang sama, seperti ID atau kunci (key). Selain model relasional, 
+ada juga model lain seperti model hierarkis dan model jaringan, yang menunjukkan 
+hubungan antar data secara lebih eksplisit(13). 
+Secara sederhana, basis data adalah kumpulan data yang saling berhubungan dan 
+disusun dengan cara tertentu, sehingga bisa digunakan untuk menghasilkan data baru atau 
+informasi. Data disimpan dalam perangkat keras (hardware) dan dikelola menggunakan 
+perangkat lunak (software), sesuai dengan kebutuhan penggunanya. Hubungan antar data 
+dalam database biasanya dijelaskan dengan kunci (key) yang menjadi penghubung antar 
+file atau tabel(13). 
+ 
+2.1.16 MySql 
+MySQL disebut juga SQL yang merupakan singkatan dari Structured Query 
+Language. Bahasa terstruktur yang khusus digunakan untuk mengolah database. SQL 
+pertama kali didefinisikan oleh American National Standards Institute (ANSI) pada tahun 
+1986. MySQL adalah sebuah sistem manajemen database yang bersifat open source dan 
+relational artinya data yang dikelola dalam database yang akan diletakkan pada tabel 
+yang terpisah sehingga manipulasi data akan jauh lebih cepat(3). 
+ 
+2.1.17 Pengujian Alpha 
+Pengujian Alpha adalah jenis pengujian yang dilakukan oleh pengembang 
+aplikasi  tersebut. Pengujian ini dilakukan untuk menilai kualitas dan stabilitas aplikasi 
+yang diuji. Caranya adalah dengan mengecek  secara  keseluruhan  fungsi  yang  ada  pada  
+sistem  aplikasi tersebut(14). 
+ 
+2.1.18 Pengujian Beta 
+Pengujian Beta adalah  pengujian  yang  biasanya  dilakukan  setelah alpha  testing 
+selesai dilakukan. Beta testing merupakan pengujian yang dilakukan dari perspektif 
+pengguna. Pengujian ini dilakukan atas dasar ingin mengetahui seberapa besar tingkat 
+penerimaan pengguna sebelum aplikasi benar-benar dirilis. Hasil perhitungan tingkat 
+penerimaan pengguna tersebut nantinya akan digunakan sebagai masukan untuk 
+melakukan perbaikan aplikasi di masa mendatang(14).
+
+11 
+ 
+ 
+2.1.19 Black-Box Testing 
+Black-Box Testing merupakan Teknik pengujian perangkat lunak yang berfokus 
+pada spesifikasi fungsional dari perangkat lunak. Blackbox Testing bekerja dengan 
+mengabaikan struktur kontrol sehingga perhatiannya difokuskan pada informasi domain. 
+Blackbox Testing memungkinkan pengembang software untuk membuat himpunan 
+kondisi input yang akan melatih seluruh syarat-syarat fungsional suatu program(5). 
+ 
+2.1.20 Unified Modeling Language (UML) 
+UML (Unified Modelling Language) merupakan   suatu   metode   pemodelan   
+visual yang  digunakan  sebagai  media  perancangan sistem  yang  berfokus  pada  objek.  
+Pendekatan terstruktur dalam sebuah perancangan perangkat lunak adalah pemodelan 
+sistem yang menggunakan  UML. UML  juga  menyediakan beberapa diagram yang dapat 
+digunakan dalam menggambarkan   secara   detail   struktur   dan perilaku sistem(7). 
+1. Use case diagram 
+Use case diagram merupakan salah satu jenis diagram  UML  (Unified  
+Modelling Language) yang biasanya digunakan untuk menggambarkan   
+hubungan   interaksi   antara aktor dengan sistem yang sedang dirancang(7). 
+Table 2.1: Simbol  use case diagram 
+NO SIMBOL 	KETERANGAN 
+ 
+1. 
+ 
+ 
+Use case 
+Abstraksi dan interaksi antara sistem dan 
+aktor. 
+ 
+2. 
+ 
+ 
+Actor 
+Mewakili peran orang, sistem yang lain, atau 
+alat Ketika berkomunikasi dengan use case. 
+ 
+3. 
+ 
+ 
+ 
+ 
+Asosiasi 
+Gambaran komunikasi antara aktor dan Use 
+case yang memiliki interaksi. 
+ 
+4. 
+ 
+ 
+ 
+ 
+Generalisasi 
+Menunjukan spesialisasi aktor untuk dapat 
+berpartisipasi dengan use case.
+
+12 
+ 
+ 
+ 
+5. 
+ 
+<<extend>> 
+ 
+ 
+ 
+ 
+Extend 
+Menunjukan bahwa suatu use case 
+merupakan tambahan fungsionalitas dari 
+use case lainnya 
+jika suatu kondisi terpenuhi. 
+ 
+6. 
+<<include>> 
+ 
+ 
+ 
+Include 
+Menunjukan bahwa suatu use case 
+seluruhnya merupakan fungsionalitas dari 
+use case lainnya. 
+ 
+2. Activity Diagram 
+Activity Diagram adalah diagram yang menggambarkan aliran kerja 
+fungsionalitas langkah demi langkah dari komponen suatu sistem. Pada tahap 
+pemodelan bisnis, diagram aktivitas dapat digunakan untuk menunjukan aliran 
+kerja bisnis (business work flow) dan dapat juga digunakan untuk 
+menggambarkan aliran kejadian (flow of event)(15). 
+Table 2.2: Simbol Activity Diagram 
+NO SIMBOL NAMA KETERANGAN 
+ 
+1. 
+ 
+Initial Node / 
+Status Awal 
+Simbol status awal sebuah 
+diagram 
+ 
+2. 
+ 
+ 
+Activity State / 
+Aktivitas 
+Aktivitas yang dilakukan 
+sistem, aktivitas biasanya 
+diawali dengan kata kerja. 
+ 
+3. 
+ 
+ 
+Percabangan / 
+Decision Node 
+Percabangan dimana jika ada 
+pilihan aktivitas yang lebih dari 
+satu. 
+ 
+4. 
+ 
+ 
+Control Flow / 
+Penggabungan 
+Penggabungan dimana jika 
+aktivitas lebih dari satu akan 
+digabungkan menjadi satu 
+ 
+5. 
+ 
+ 
+Activity Final 
+Node / Status 
+Akhir 
+Status akhir pada diagram 
+aktivitas
+
+13 
+ 
+ 
+ 
+6. 
+ 
+ 
+ 
+ 
+ 
+Swimlane 
+Swimlane berfungsi 
+memisahkan organisasi bisnis 
+yang  bertanggung  jawab 
+terhadap aktivitas yang terjadi 
+ 
+3. Sequence Diagram 
+Sequence Diagram adalah jenis diagram dalam UML yang 
+menggambarkan interaksi antara aktor dan sistem dalam urutan waktu tertentu. 
+Diagram ini menunjukkan bagaimana objek-objek dalam sistem berkomunikasi 
+satu sama lain melalui pertukaran pesan untuk menyelesaikan suatu proses atau 
+aktivitas(16). 
+Table 2.3: Simbol Sequence Diagram 
+NO SIMBOL NAMA KONDISI 
+ 
+ 
+ 
+1. 
+ 
+ 
+Actor/Aktor 
+Orang, proses, atau sistem lain 
+yang berinteraksi dengan sistem 
+informasi dan mendapat manfaat 
+dari sistem. 
+ 
+ 
+2. 
+ 
+ 
+Object/Objek 
+Berpartisipasi secara berurutan 
+dengan mengirimkan data atau 
+menerima pesan. 
+ 
+ 
+ 
+ 
+3. 
+ 
+ 
+Activation/Waktu 
+Aktif 
+Menyatakan objek dalam keadaan 
+aktif dan berinteraksi, semuanya 
+yang terhubung dengan waktu 
+aktif ini adalah sebuah tahapan 
+yang dilakukan di dalamnya. 
+ 
+ 
+4. 
+ 
+ 
+Lifelines/Garis 
+Hidup Objek 
+Object entity, antarmuka yang 
+saling berinteraksi.
+
+14 
+ 
+ 
+ 
+5. 
+ 
+ 
+Message/Pesan 
+Spesifikasi dari komunikasi antar 
+objek yang memuat informasi 
+tentang aktivitas 
+yang terjadi. 
+ 
+4. Class Diagram 
+Class Diagram adalah jenis diagram dalam UML yang digunakan untuk 
+memodelkan struktur statis suatu sistem. Diagram ini menggambarkan kelas-
+kelas dalam sistem beserta atribut, metode, dan hubungan antar kelas. Diagram 
+Kelas membantu dalam memahami desain dan hubungan antar komponen dalam 
+pengembangan perangkat lunak(16). 
+Table 2.4: Simbol class digram 
+NO SIMBOL NAMA KETERANGAN 
+ 
+ 
+1. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Generalization 
+Dimana hubungan antara object 
+anak (descendent) berbagi 
+perilaku dan struktur dari 
+object induk 
+(ancestor) yang ada diatasnya. 
+ 
+2. 
+ 
+ 
+ 
+Nary Association 
+Upaya untuk menghindari asosiasi 
+dengan lebih dari 2 object. 
+3. 
+ 
+ 
+Class 
+Himpunan dari object-object 
+yang 
+berbagi atribut operasi yang sama. 
+ 
+ 
+4. 
+ 
+ 
+ 
+ 
+Collaboration 
+Deskripsi dari urutan aksi-aksi 
+yang ditampilkan sistem yang 
+menghasilkan suatu hasil yang 
+terukur bagi suatu aktor. 
+5. 
+ 
+ 
+Relailization 
+Operasi yang benar-benar 
+dilakukan oleh suatu object.
+
+15 
+ 
+ 
+ 
+ 
+6. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Dependency 
+Hubungan dimana perubahan 
+yang terjadi pada suatu elemen 
+mandiri (independent) akan 
+mempengaruhi elemen yang 
+bergantung padanya yang tidak 
+mandiri. 
+ 
+5. Use Case Scenario 
+Sequence Diagram adalah jenis diagram dalam UML yang 
+menggambarkan interaksi antara aktor dan sistem dalam urutan waktu tertentu. 
+Diagram ini menunjukkan bagaimana objek-objek dalam sistem berkomunikasi 
+satu sama lain melalui pertukaran pesan untuk menyelesaikan suatu proses atau 
+aktivitas(16).  
+ 
+2.1.21 Extreme Programing 
+Extreme Programming   atau sering disebut XP adalah sebuah fase  
+perancangan  software yang  fokus  kepada  semua  fase  sehingga  menjadi  lebih efisien 
+dan dapat menyesuaikan diri. Metode  XP  memiliki  beberapa  nilai  dasar  antara lain    
+menjalin    komunikasi    secara    langsung    antara programmer dan  stakeholder,  
+keberanian dan integritas tinggi dalam merancang perangkat lunak, kesederhanaan,     
+menerima     setiap     masukan     yang disampaikan  oleh  semua anggota  tim,  dan  nilai
+
+16 
+ 
+dasar yang terakhir adalah mengutamakan proses pengembangan   yang   berkualitas   agar   
+menghasilkan perangkat lunak yang berkualitas juga(17). 
+ 
+ 
+Terdapat empat tahapan pada Extreme Programing: 
+1. Planning (Perencanaan) 
+Planning merupakan langkah awal dalam proses pengembangan sistem, 
+yang melibatkan serangkaian kegiatan perencanaan seperti identifikasi 
+masalah, analisis kebutuhan, dan penjadwalan pelaksanaan pengembangan 
+sistem(18). 
+Perencaan     diawali     dengan mendata     semua keperluan pemakai, 
+mengerti dengan baik sebuah proses dalam struktur organisasi sehingga  
+memperoleh  alur yang   jelas  tentang  kebutuhan  pokok,  fungsi  sebuah 
+sistem   dan   output   yang   dibutuhkan(17). 
+2. Design (Perancangan) 
+Design merupakan serangkaian kegiatan pemodelan dilakukan, mencakup 
+pemodelan sistem, pemodelan arsitektur, hingga pemodelan basis data. 
+Pemodelan arsitektur dan sistem menggunakan Unified Modeling Language 
+(UML)(18). 
+Fase  desain  adalah  proses  membuat  contoh  bentuk sistem  yang  sesuai  
+dengan penerimaan penggambaran keperluan pengguna. Setelah  
+membuatkan permodelan sistem langkah selanjutnya adalah   
+menggambarkan bentuk  basis  data  dari   hubungan  data   yang  terjalin 
+menggunakan tools pembangunan   perangkat   lunak seperti   UML   (Unified   
+Modeling Language). Pada tahapan designini akan dilakakukan proses 
+perancangan terhadap  alur  proses  sistem  seperti  diagram use  case, diagram  
+kelas,  diagram  activity dan  diagram  hubungan relasi   (ERD)(17). 
+3. Coding (Pengkodean) 
+Coding merupakan kegiatan penerapan model yang telah diubah menjadi 
+user interface dengan menggunakan bahasa pemrograman(18). 
+Gambar 2 1 Extreme Programming
+
+17 
+ 
+Pada tahap ini pengembang akan mengimplementasikan  semua  objek  
+yang telah didefinisikan sebelumnya pada tahap desain  oleh  penulis  dan  
+sistem  navigasi dalam     bentuk     skrip     dalam     bahasa pemograman(19). 
+4. Testing (Pengujian) 
+Testing merupakan tahap pengujian sistem untuk menemukan kesalahan-
+kesalahan yang timbul pada saat menjalankan aplikasi dan mengetahui apakah 
+sistem yang dibangun sudah memenuhi kebutuhan pengguna atau belum(18). 
+Pengujian    adalah    sebuah    bagian    dari    proses pengembangan  
+perangkat  lunak  dengan  tujuan  melihat kestabilan perangkat lunak serta 
+fungsionlitas perangkat lunak sehingga jika terdapat masalah dapat 
+diselesaikan(17). 
+ 
+2.1.22 Metode Kualitatif 
+Penelitian kualitatif adalah penelitian yang tidak menggunakan modelmodel 
+matematik, statistik atau komputer. Proses penelitian dimulai dengan menyusun asumsi 
+dasar dan aturan berpikir yang akan digunakan dalam penelitian. Penelitian kualitatif 
+merupakan penelitiian yang dalam kegiatannya peneliti tidak menggunakan angka dalam 
+mengumpulkan data dan dalam memberikan penafsiran terhadap hasilnya. Metode 
+penelitian kualitatif sering disebut sebagai metode penelitian naturalistik karena 
+penelitiannya dilakukan pada kondisi yang alamiah (natural Setting)(20).
+
+18 
+ 
+2.2 Penelitian Terdahulu  
+Table 2.5: Penelitian terdahulu 
+No Judul 
+Peneliti, Media 
+Publikasi, dan 
+Tahun 
+Tujuan Penelitian Kesimpulan 
+Saran atau 
+Kelemahan 
+Perbandingan 
+1 Aplikasi 
+Monitoring 
+Kegiatan Belajar 
+Mengajar 
+Berbasis Web di 
+SMK Daarul 
+Abroor 
+Tasikmalaya 
+Rohaeni, et al., J-
+SISKO TECH 
+(2021) 
+Membangun sistem 
+monitoring untuk 
+mengatasi 
+ketidaksesuaian 
+jadwal dan 
+rekapitulasi manual. 
+Sistem berhasil 
+memonitor jadwal 
+pelajaran dan 
+absensi guru secara 
+digital berbasis web. 
+Kelemahan: Belum 
+ada fitur validasi 
+lokasi (Geofencing) 
+untuk memastikan 
+posisi guru. 
+Persamaan: 
+Berbasis Web. 
+Perbedaan: 
+Penelitian tersebut 
+hanya administrasi 
+jadwal, sedangkan 
+Penelitian ini 
+menggunakan 
+validasi lokasi dan 
+QR Code. 
+2 Development of a 
+Face 
+Recognition and 
+Geofencing 
+Based 
+Attendance 
+Information 
+System 
+Nunik Pratiwi, et 
+al., Jurnal Teknik 
+Informatika 
+(JUTIF) (2024) 
+Mengembangkan 
+presensi mobile 
+dengan pengenalan 
+wajah dan 
+Geofencing untuk 
+cegah kecurangan. 
+Kombinasi wajah 
+dan Geofencing 
+efektif memvalidasi 
+pengguna yang sah 
+di lokasi yang tepat. 
+Kelemahan: Akurasi 
+wajah bergantung 
+pada pencahayaan 
+kamera HP. 
+Persamaan: Metode 
+Geofencing. 
+Perbedaan: 
+Penelitian tersebut 
+menggunakan 
+Biometrik Wajah & 
+Mobile App , 
+dedangkan 
+penelitian ini 
+menggunakan QR 
+Code & Website.
+
+19 
+ 
+No Judul 
+Peneliti, Media 
+Publikasi, dan 
+Tahun 
+Tujuan Penelitian Kesimpulan 
+Saran atau 
+Kelemahan 
+Perbandingan 
+3 Implementasi 
+Absensi 
+Karyawan 
+Menggunakan 
+Algoritma 
+Haversine 
+Berbasis 
+Android 
+Deden Hidayat, et 
+al., J-SISKO TECH 
+(2023) 
+Menerapkan 
+Haversine Formula 
+pada Android untuk 
+hitung jarak 
+karyawan ke kantor. 
+Aplikasi mampu 
+memvalidasi posisi 
+karyawan dalam 
+radius tertentu 
+menggunakan GPS. 
+Kelemahan: Berbasis 
+Android yang 
+mengharuskan 
+instalasi aplikasi. 
+Persamaan: 
+Algoritma 
+Haversine. 
+Perbedaan: 
+Penelitian tersebut 
+berbasis Android 
+untuk karyawan 
+umum, Penelitian 
+ini berbasis Web 
+untuk Guru. 
+4 Implementasi 
+Algoritma 
+Haversine 
+Formula Dengan 
+GPS Pada Sistem 
+Absensi Pegawai 
+Agi Ginanjar, et al., 
+Jurnal Sisfokom 
+(2023) 
+Mengganti 
+fingerprint dengan 
+validasi jarak mobile 
+bagi pegawai. 
+Memudahkan HRD 
+memantau 
+kehadiran pegawai 
+secara realtime 
+berdasarkan lokasi. 
+Kelemahan: Tidak 
+ada validasi fisik 
+(seperti scan QR di 
+ruangan) selain 
+lokasi. 
+Persamaan: 
+Implementasi 
+Haversine. 
+Perbedaan: 
+Penelitian tersebut 
+hanya validasi jarak, 
+sedangkan 
+penelitian ini 
+menambahkan QR 
+Code untuk 
+keamanan ganda. 
+5 Implementasi 
+Algoritma 
+Haversine Untuk 
+Perhitungan 
+Jarak Pada PT 
+Kharisma, et al., 
+Jurnal Ilmiah 
+Teknologi 
+Informasi Terapan 
+(2019) 
+Menghitung jarak 
+presensi karyawan 
+lapangan/teknisi 
+dengan kantor pusat. 
+Algoritma 
+Haversine akurat 
+menentukan 
+validitas lokasi 
+absensi teknisi. 
+Kelemahan: UI/UX 
+masih sederhana dan 
+fitur pelaporan 
+terbatas. 
+Persamaan: Rumus 
+Haversine. 
+Perbedaan: Objek 
+Penelitian tersebut 
+teknisi perusahaan, 
+sedangkan
+
+20 
+ 
+No Judul 
+Peneliti, Media 
+Publikasi, dan 
+Tahun 
+Tujuan Penelitian Kesimpulan 
+Saran atau 
+Kelemahan 
+Perbandingan 
+Mega Giga 
+Solusindo 
+penelitian ini adalah 
+Guru/KBM 
+Sekolah. 
+6 Implementasi 
+Geofencing 
+Untuk Sistem 
+Presensi 
+Karyawan Dari 
+Luar Kantor 
+(BPN Nganjuk) 
+Wahyu Tia 
+Fitriyana, et al., 
+Jurnal Nusantara 
+of Engineering 
+(2025) 
+Memantau 
+kehadiran karyawan 
+lapangan (outdoor) 
+dengan metode 
+Geofencing. 
+Sistem mencatat 
+kehadiran luar 
+kantor secara real-
+time dengan batasan 
+wilayah virtual. 
+Kelemahan: 
+Penggunaan GPS 
+terus-menerus 
+memboroskan baterai 
+perangkat. 
+Persamaan: 
+Teknologi 
+Geofencing. 
+Perbedaan: Fokus 
+pada pegawai 
+Outdoor, sedangkan 
+penelitian ini fokus 
+pada area Indoor 
+(Sekolah). 
+7 Monitoring 
+Peran Guru Piket 
+dalam Proses 
+Kegiatan Belajar 
+Mengajar 
+Miftahul Fitri, et 
+al., Indonesian 
+Journal of 
+Multidisciplinary 
+on Social and 
+Technology 
+(IJOMSTRAL) 
+(2024) 
+Menganalisis 
+efektivitas guru 
+piket dalam 
+memantau 
+ketertiban KBM. 
+Guru piket vital 
+untuk kondusivitas, 
+namun monitoring 
+manual sering 
+terkendala 
+administrasi. 
+Kelemahan: Masih 
+bersifat analisis 
+kualitatif, belum 
+berupa sistem 
+otomasi. 
+Persamaan: 
+Masalah 
+Monitoring KBM. 
+Perbedaan: 
+Penelitian tersebut 
+analisis manajemen, 
+sedangkan 
+penelitian ini solusi 
+teknis (Sistem 
+Informasi). 
+8 Pemanfaatan 
+Sistem Informasi 
+Monitoring 
+KBM Pada MIS 
+Wildan F. A., et al., 
+Jurnal Pengabdian 
+Masyarakat (2024) 
+Implementasi sistem 
+untuk monitoring 
+jurnal kelas dan 
+kehadiran guru. 
+Mempermudah 
+kepala sekolah 
+evaluasi kinerja 
+guru dan rekap 
+jurnal. 
+Kelemahan: Fokus 
+pada pengisian jurnal 
+materi, bukan 
+validasi kedatangan 
+presisi. 
+Persamaan: Sistem 
+Monitoring KBM. 
+Perbedaan: 
+Penelitian tersebut 
+fokus Jurnal Kelas,
+
+21 
+ 
+No Judul 
+Peneliti, Media 
+Publikasi, dan 
+Tahun 
+Tujuan Penelitian Kesimpulan 
+Saran atau 
+Kelemahan 
+Perbandingan 
+NU Sabilun 
+Najah 26 
+sedangkan 
+penelitian ini fokus 
+Validasi Kehadiran 
+(QR+Lokasi). 
+9 Penerapan 
+Framework 
+Laravel Pada 
+Sistem 
+Kehadiran Siswa 
+dengan 
+Location-Based 
+Tracking 
+Okky Sukatendel, 
+et al., Jurnal 
+Informatika dan 
+Teknik Elektro 
+Terapan (JITET) 
+(2025) 
+Membangun sistem 
+kehadiran siswa 
+dengan pelacakan 
+lokasi berbasis 
+Laravel. 
+Sistem berbasis 
+Laravel akurat 
+mengelola data 
+kehadiran siswa via 
+lokasi. 
+Kelemahan: Objek 
+hanya siswa dan tidak 
+menggunakan QR 
+Code. 
+Persamaan: 
+Framework Laravel 
+& Location-Based. 
+Perbedaan: Objek 
+Penelitian tersebut 
+Siswa,  sedangkan 
+penelitian ini Guru 
+dengan tambahan 
+QR Code. 
+10 Penerapan 
+Geofencing Pada 
+Absensi Guru 
+dan Pegawai 
+SMA Sinar 
+Husni Berbasis 
+Android 
+Dimas Toto P., et 
+al., Jurnal Info Digit 
+(2024) 
+Sistem absensi 
+mobile guru untuk 
+mengatasi antrean 
+fingerprint. 
+Aplikasi Android 
+valid memvalidasi 
+kehadiran guru 
+dalam radius 
+sekolah. 
+Kelemahan: Berbasis 
+Mobile App (perlu 
+instalasi), 
+membebani 
+penyimpanan HP 
+guru. 
+Persamaan: Objek 
+Guru & Haversine. 
+Perbedaan: 
+Penelitian tersebut 
+Android, sedangkan 
+penelitian ini 
+Website + QR Code. 
+11 Perancangan 
+Aplikasi 
+Monitoring 
+Kehadiran Guru 
+Pada MAN 4 
+Medan Berbasis 
+Web 
+Fahrul Rozi, J-
+SISKO TECH 
+(2024) 
+Merancang web 
+monitoring 
+kehadiran, 
+rekapitulasi, dan izin 
+cuti guru. 
+Efektif 
+menggantikan 
+absensi manual dan 
+memudahkan 
+pemantauan 
+kedisiplinan. 
+Kelemahan: Fitur 
+standar administrasi, 
+kurang validasi 
+teknis keamanan 
+lokasi. 
+Persamaan: Web 
+Monitoring Guru. 
+Perbedaan: 
+Penelitian tersebut 
+administrasi umum, 
+sedangkan 
+penelitian ini
+
+22 
+ 
+No Judul 
+Peneliti, Media 
+Publikasi, dan 
+Tahun 
+Tujuan Penelitian Kesimpulan 
+Saran atau 
+Kelemahan 
+Perbandingan 
+integrasi 
+Geofencing & QR 
+Code. 
+12 Perancangan 
+Aplikasi Presensi 
+Kode QR 
+Sebagai 
+Pendukung 
+Sistem 
+Penggajian 
+UMKM 
+Darwin Edryan, et 
+al., Jurnal InTekSis 
+(2024) 
+Implementasi QR 
+Code terintegrasi 
+dengan payroll 
+(penggajian) 
+UMKM. 
+Mempercepat 
+presensi dan 
+meminimalkan 
+kesalahan hitung 
+gaji karyawan. 
+Kelemahan: Fokus 
+output adalah uang 
+(Gaji), bukan 
+monitoring 
+kinerja/kegiatan. 
+Persamaan: 
+Teknologi QR 
+Code. 
+Perbedaan: Tujuan 
+utama Payroll 
+Bisnis, sedangkan 
+penelitian ini 
+Monitoring KBM 
+Sekolah. 
+13 Sistem Absensi 
+Geofencing Dan 
+Manajemen 
+Karyawan 
+Terpusat 
+Berbasis Web 
+(PT Kostzy) 
+Dimas Maulana, et 
+al., Jurnal 
+Informatika dan 
+Teknik Elektro 
+Terapan (JITET) 
+(2025) 
+HRIS terpusat 
+dengan Geofencing 
+untuk manajemen 
+karyawan banyak 
+cabang. 
+Memudahkan 
+manajemen SDM 
+memantau 
+kehadiran di 
+berbagai lokasi 
+berbeda. 
+Kelemahan: Sistem 
+sangat kompleks 
+(HRIS), kurang 
+spesifik untuk 
+kebutuhan akademik. 
+Persamaan: Web & 
+Geofencing. 
+Perbedaan: Fokus 
+Manajemen SDM 
+Korporat, 
+sedangkan 
+penelitian ini 
+Monitoring 
+Akademik. 
+14 Sistem Absensi 
+Online 
+Berdasarkan 
+GPS 
+Menggunakan 
+Framework 
+Joswa Pernando, 
+Jurnal Teknik 
+Informatika 
+(JEKIN) (2021) 
+Absensi personil 
+keamanan berbasis 
+GPS untuk efisiensi 
+laporan lapangan. 
+Mempercepat 
+rekapitulasi 
+kehadiran personil 
+lapangan dibanding 
+manual. 
+Kelemahan: Objek 
+spesifik aparat 
+keamanan dengan 
+mobilitas tinggi. 
+Persamaan: Laravel 
+& GPS. 
+Perbedaan: Objek 
+Aparat Keamanan, 
+sedangkan
+
+23 
+ 
+No Judul 
+Peneliti, Media 
+Publikasi, dan 
+Tahun 
+Tujuan Penelitian Kesimpulan 
+Saran atau 
+Kelemahan 
+Perbandingan 
+Laravel 
+(Brimob) 
+penelitian ini Warga 
+Sekolah (Guru). 
+15 Sistem Presensi 
+Menggunakan 
+Algoritma 
+Haversine 
+Dengan GPS 
+(Studi Kasus 
+BKD) 
+Muhammad 
+Fauzan, et al., 
+Journal of 
+Information 
+Technology and 
+Computer Science 
+(JOINTECOMS) 
+(2024) 
+Penerapan 
+Haversine untuk 
+presensi PNS guna 
+disiplin radius 
+kantor. 
+Perhitungan 
+Haversine akurat 
+menentukan zona 
+kantor radius 50m. 
+Kelemahan: Desain 
+antarmuka kaku 
+menyesuaikan 
+instansi 
+pemerintahan. 
+Persamaan: 
+Algoritma 
+Haversine. 
+Perbedaan: Studi 
+kasus Instansi 
+Pemerintah (PNS), 
+sedangkan 
+penelitian ini 
+Pendidikan (SMK).
+
+24 
+BAB III 
+ANALISIS DAN PERANCANGAN 
+3.1 Metode Penelitian 
+Metode penelitian ini di lakukan dengan menggunakan teknik kualitatif yang 
+berfokus pada keakuratan secara mendalam dari suatu abjek mengenai sistem monitoring 
+kegiatan belajar mengajar di SMK Negeri Kasomalang. 
+ 
+3.2 Teknik Pengumpulan Data 
+Adapun teknik pengumpulan data yang digunakan diantaranya: 
+3.2.1 Studi Literatur 
+Studi literatur ini dilakukan untuk mengumpulkan dan meninjau teori, konsep, 
+ataupun penelitian terdahulu yang relevan dengan topik penelitian ini. Dilakukan dengan 
+cara mengkaji berbagai sumber literatur seperti jurnal ilmiah, buku, dan lain sebagainya 
+untuk memperoleh pemahaman teoritis. Salah satu jurnal yang peneliti baca yaitu Sistem 
+Absensi Geofencing Dan Manajemen Karyawan Terpusat Berbasis Web Pada Pt Kostzy 
+Hidup Kerja Main. 
+ 
+3.2.2 Observasi 
+Observasi dilakukan untuk mendapatkan gambaran yang lebih nyata dan detail 
+mengenai proses pembuatan sistem monitoring kegiatan belajar mengajar yang akan 
+berjalan di SMK Negeri Kasomalang. 
+ 
+3.2.3 Wawancara  
+Melakukan wawancara dengan salah satu dari pihak sekolah yaitu Bapak Dani 
+Setiawan, S.Kom., pada tanggal 10 Oktober 2025. Adapun data wawancara terlampir 
+pada halaman lampiran. 
+ 
+3.3 Metode Pengembangan Sistem 
+Metode yang digunakan dalam penelitian ini adalah ExtremeProgramming (XP) 
+yang merupakan sebuah proses rekayasa perangkat lunak yang cenderung menggunakan 
+pendekatan berorientasi objek dan sasaran dari metode ini adalah tim yang dibentuk 
+dalam skala kecil sampai medium serta metode ini juga sesuai jika dihadapkan dengan
+
+25 
+ 
+requirement yang tidak jelas maupun terjadi perubahan‚Äìperubahan requirement yang 
+sangat cepat. Adapun tahapan perancangan aplikasi realtime monitoring absensi ini 
+adalah sebagai berikut: 
+3.3.1 Planning (Perencanaan) 
+Penulis bertemu dengan Wakil Kepala Sekolah SMK Negeri Kasomalang bagian 
+kurikulum untuk megindentifikasi tujuan sistem monitoring kegiatan belajar mengajar 
+yang akan dibangun. Perancangan ini dimulai dari pengumpulan kebutuhan terhadap 
+sistem yang akan dibangun yang membahas mengenai kebutuhan sistem dengan uraian 
+sebagai berikut: 
+1. User stories 
+1) Gambaran sistem berjalan 
+ 
+Berdasarkan gambar diatas dapat dijelaskan alur proses memonitoring 
+kegiatan belajar mengajar yang sedang berjalan. Guru pengajar melakukan 
+absensi menggunakan QR Code pada saat masuk kelas lalu absensi dikelola oleh 
+guru piket. 
+2) Analisa Pengguna 
+Analisis pengguna merincikan siapa pengguna dari sistem yang sedang 
+berjalan dan nantinya akan ditentukan siapa saja yang yang akan 
+mengakses/masuk dalam sistem yang dibangun. Gambaran umum pengguna 
+yang sekarang ada di sistem monitoring kegiatan belajar mengajar SMK Negeri 
+Kasomalang ini dapat dilihat pada tabel dibawah ini. 
+  
+Gambar 3.1 Sistem Berjalan
+
+26 
+ 
+Tabel 3. 1 Analisa Pengguna 
+ 
+ 
+Tabel 3. 2 Hak Akses Admin 
+Admin 
+Tingkat Pendidikan 	Minimal SMA 
+Hak Akses 	Data login, mengelola data master 
+(tambah, edit, dan hapus data guru, 
+siswa, dan kelas), mengelola jadwal 
+pelajaran, mengelola master KBM 
+(capaian pembelajaran, prota, dan 
+prosem), memonitoring kehadiran 
+guru, serta memonitoring kesesuaian 
+pembelajaran dengan rencana. 
+No Pengguna 	Karakteristik 
+1 Admin  
+Umur 23 s/d 40 
+Pendidikan SMA - S1 
+Keterampilan 
+Bisa mengoperasikan komputer dengan 
+sistem operasi windows 10 dan 11 serta 
+memahasi dasar-dasar internet. 
+Pengalaman 
+Menggunakan browser Google Chrome 
+dan Microsoft Egde. 
+Tugas 
+Memonitoring kegiatan belajar mengajar 
+dan mengelola absensi. 
+2 Guru 
+Umur 23 s/d 40 
+Pendidikan S1 - S2 
+Keterampilan 
+Bisa mengoperasikan komputer dengan 
+sistem operasi windows 10 dan 11. 
+Pengalaman 
+Menggunakan browser Google Chrome 
+dan Microsoft Egde serta. 
+Tugas Megajar
+
+27 
+ 
+Keterampilan 	Menguasai dan memahami tentang 
+pengelolaan data, menyusun jadwal 
+pelajaran, serta memahami dasar 
+rencana pembelajaran sekolah. 
+Pengalaman 	Menjadi seorang admin dan 
+mengelola sebuah data web. 
+ 
+Tabel 3. 3 Hak Akses Guru 
+Guru 
+Tingkat Pendidikan 	Minimal S1 
+Hak Akses 	Melakukan login, melihat jadwal 
+mengajar, melakukan absensi (QR 
+Code dan Geofencing), mengisi data 
+transaksi KBM (agenda harian, 
+materi, dan capaian pembelajaran), 
+serta menginput data presensi siswa di 
+kelas. 
+Keterampilan 	Mampu mengoperasikan perangkat 
+mobile/smartphone dan memahami 
+administrasi kelas. 
+Pengalaman 	Menjadi seorang guru. 
+ 
+2. Gambaran umum sistem yang akan dibuat 
+Sistem yang akan di bangun dapat di gunakan oleh admin dan guru SMK 
+Negeri Kasomalang. Pengguna yang memiliki hak akses sebagai admin adalah 
+wakil kepala sekolah bagian kurikulum, guru piket, dan operator sekolah di 
+bagian absensi dan pengelolaan jadwal mata pelajaran serta bertangung jawab 
+untuk mengelolah absensi guru. Sedangkan guru memiliki hak akses sebagai 
+user yang hanya bisa melakukan absensi, melihat jadwal, dan melihat data 
+absensi pribadi. 
+Gambar 3.2 Gambaran Umum Sistem
+
+28 
+ 
+ 
+3. Iteration Pengembangan Sistem 
+Pada iterasi pengembangan sstem, akan dilakukan dua kali iterasi. Setiap 
+iterasi dilakukan lebih dari dua kali pertemuan untuk membahas pengembangan 
+sistem. 
+1) Iterasi Pertama 
+Rencana iterasi pertama ditunjukkan pada tabel berikut: 
+Tabel 3.4 Iterasi Pertama 
+Halaman Admin Fungsi Yang Disediakan 
+Halaman login Menampilkan halaman login pada admin 
+Header Menampilkan nama admin yang login 
+Dashboard Menampilkan titik koordinat, tanggal, dan absensi 
+Profile Menampilkan halaman profile yang login 
+Menu Lokasi 
+Guru 
+Menampilkan lokasi guru yang sudah absen 
+Menu Lokasi 
+Sekolah 
+Menampilkan lokasi sekolah 
+Menu Data Guru 
+Menampilkan data guru yang terdiri dari NIP, Nama, 
+Email, dan Mata Pelajaran 
+Menu Data 
+Absen 
+Menampilkan data absensi guru yang terdiri dari NIP, 
+Nama, Email, Status, Jam Masuk Kelas, dan Jam Keluar 
+kelas 
+Menu Jadwal 
+Pelajaran 
+Menampilkan jadwal pelajaran dan guru pengampunya
+
+29 
+ 
+ 
+2) Iterasi Kedua 
+Rencana iterasi kedua ditunjukkan pada tabel berikut: 
+Tabel 3.5 Iterasi Kedua 
+Halaman user 	Fungsi Yang Disediakan 
+Halaman Login Menampilkan halaman login pada guru 
+Header Menampilkan guru yang login 
+Dashboard 
+Menampilkan titik koordinat, tanggal, absen, dan 
+pelajaran yang diampu 
+Profile Menampilkan halaman profile yang login 
+ 
+4. Analisis Kebutuhan Fungsional 
+Analisis kebutuhan fungsional berdasarkan data yang telah dikumpulkan 
+serta masalah-masalah yang telah dirumuskan ditunjukkan pada tabel sebagai 
+berikut: 
+Tabel 3.6 Kebutuhan Fungsional 
+No Masalah 
+Kebutuhan Fungsional 
+Prioritas 
+Tinggi 
+Prioritas 
+Sedang 
+Prioritas 
+Rendah 
+Bukan 
+Prioritas 
+1 
+Sebagai Admin, 
+saya ingin 
+mengelola 
+seluruh master 
+data agar sistem 
+memiliki basis 
+data yang valid 
+untuk 
+operasional. 
+Sistem 
+menyediakan 
+fungsi CRUD 
+(Tambah, 
+Ubah, 
+Hapus) untuk 
+Data Guru, 
+Jadwal 
+Pelajaran, 
+dan Akun 
+Pengguna. 
+Sistem 
+menyediakan 
+fitur 
+Pencarian & 
+Filter data 
+untuk 
+memudahkan 
+pengelolaan 
+informasi 
+yang banyak. 
+Sistem 
+menyediakan 
+fitur Backup 
+& Restore 
+data basis 
+data 
+(database) 
+sederhana. 
+Sistem 
+terintegrasi 
+otomatis 
+dengan data 
+eksternal 
+pusat 
+(Dapodik).
+
+30 
+ 
+No Masalah 
+Kebutuhan Fungsional 
+Prioritas 
+Tinggi 
+Prioritas 
+Sedang 
+Prioritas 
+Rendah 
+Bukan 
+Prioritas 
+2 
+Sebagai Admin, 
+saya ingin 
+mengatur lokasi 
+sekolah untuk 
+membatasi 
+wilayah absensi 
+yang sah. 
+Sistem dapat 
+menyimpan 
+Titik 
+Koordinat 
+Pusat dan 
+Radius 
+Toleransi 
+serta 
+menerapkan 
+rumus 
+Haversine 
+untuk 
+validasi. 
+Sistem 
+menampilkan 
+Peta Visual 
+(Maps 
+Interface) 
+saat admin 
+menentukan 
+titik lokasi 
+sekolah. 
+Sistem 
+mendukung 
+pengaturan 
+Multi-Lokasi 
+(banyak 
+gedung/titik 
+kumpul). 
+Sistem 
+melacak 
+pergerakan 
+guru secara 
+realtime di 
+luar area 
+sekolah 
+(Tracking 
+Kontinu). 
+3 
+Sebagai Guru, 
+saya ingin 
+melakukan 
+absensi digital 
+saat masuk 
+kelas untuk 
+membuktikan 
+kehadiran saya. 
+Sistem 
+memvalidasi 
+kehadiran 
+melalui 
+integrasi 
+Scan QR 
+Code dan 
+deteksi 
+Lokasi GPS 
+pengguna 
+secara 
+bersamaan. 
+Sistem 
+menampilkan 
+informasi 
+Riwayat 
+Kehadiran 
+pribadi dan 
+Status Jarak 
+terkini dari 
+titik pusat 
+sekolah. 
+Sistem 
+memfasilitas
+i pengajuan 
+Izin/Sakit 
+secara 
+manual jika 
+berhalangan 
+hadir. 
+Sistem 
+menggunaka
+n validasi 
+biometrik 
+(Wajah/Sidi
+k Jari). 
+4 
+Sebagai Admin, 
+saya ingin 
+memantau 
+aktivitas KBM 
+Sistem 
+menyajikan 
+Dashboard 
+Monitoring 
+Sistem 
+menyediakan 
+Filter 
+Laporan 
+Sistem 
+mengirimkan 
+ringkasan 
+laporan 
+Sistem 
+melakukan 
+analisis 
+prediksi
+
+31 
+ 
+No Masalah 
+Kebutuhan Fungsional 
+Prioritas 
+Tinggi 
+Prioritas 
+Sedang 
+Prioritas 
+Rendah 
+Bukan 
+Prioritas 
+dan mencetak 
+laporan untuk 
+evaluasi. 
+kehadiran 
+real-time dan 
+fitur Cetak 
+Laporan 
+rekapitulasi 
+format PDF. 
+berdasarkan 
+rentang 
+tanggal atau 
+kategori 
+status 
+kehadiran 
+tertentu. 
+kehadiran 
+secara 
+otomatis 
+melalui 
+Email 
+administrator
+. 
+tingkat 
+kedisiplinan 
+menggunaka
+n kecerdasan 
+buatan (AI). 
+ 
+ 
+5. Analisis Kebutuhan Non Fungsional 
+Analisis kebutuhan non fungsional berdasarkan data yang telah 
+dikumpulkan serta masalah-masalah yang telah di rumuskan pada tabel sebagai 
+berikut: 
+Tabel 3.7 Tabel Analisis Kebutuhan Non Fungsional 
+Acquisition User Concern Quality Attribute How 
+Accuracy Sistem harus 
+memastikan data 
+kehadiran valid dan 
+sesuai lokasi fisik 
+sebenarnya agar 
+tidak ada 
+kecurangan. 
+Presisi tinggi dalam 
+validasi lokasi dan 
+identitas pengguna. 
+Penerapan 
+Algoritma 
+Haversine untuk 
+menghitung jarak 
+akurat antara 
+koordinat guru 
+dan sekolah, serta 
+penggunaan QR 
+Code unik untuk 
+setiap lokasi 
+presensi. 
+Usability Sistem harus 
+mudah digunakan 
+oleh guru dari 
+Rancangan 
+antarmuka (User 
+Interface) yang 
+Perancangan tata 
+letak (layout) 
+yang responsif
+
+32 
+ 
+Acquisition User Concern Quality Attribute How 
+berbagai latar 
+belakang usia dan 
+kemampuan 
+teknologi. 
+intuitif dan user-
+friendly. 
+dan sederhana 
+agar mudah 
+diakses melalui 
+browser 
+smartphone guru 
+maupun komputer 
+admin. 
+Performance Proses pemindaian 
+(scan) dan validasi 
+lokasi tidak boleh 
+lambat (loading 
+lama) saat jam 
+sibuk pagi hari. 
+Waktu respons 
+sistem (Response 
+Time) yang cepat 
+dalam memproses 
+transaksi data. 
+Penggunaan 
+framework 
+Laravel yang 
+efisien dalam 
+manajemen 
+request dan 
+optimasi struktur 
+basis data MySQL 
+untuk 
+mempercepat 
+kueri. 
+Security Data kehadiran dan 
+jadwal tidak boleh 
+dimanipulasi oleh 
+pihak yang tidak 
+berwenang. 
+Keamanan akses 
+data dan 
+perlindungan 
+terhadap akun 
+pengguna. 
+Implementasi 
+sistem otentikasi 
+(Login) dengan 
+enkripsi password 
+dan pembedaan 
+hak akses (Role) 
+antara Admin dan 
+User (Guru). 
+Availability Sistem harus selalu 
+bisa diakses saat 
+jam operasional 
+sekolah 
+berlangsung. 
+Ketersediaan 
+layanan sistem 
+(System 
+Availability) yang 
+tinggi. 
+Sistem dibangun 
+berbasis Website 
+(Web-based) yang 
+di-hosting pada 
+server sehingga
+
+33 
+ 
+Acquisition User Concern Quality Attribute How 
+dapat diakses 
+kapan saja melalui 
+jaringan internet. 
+ 
+ 
+ 
+3.3.2 Desain (Perancangan) 
+Pada tahap desain ini, dilakukan pemodelan sistem menggunakan Unified Modeling 
+Language (UML) untuk menggambarkan arsitektur sistem secara visual, serta 
+perancangan basis data untuk struktur penyimpanan. 
+1. Perancangan Sistem (UML) 
+1) Use case diagram 
+Use case diagram menggambarkan interaksi fungsional antara aktor dengan sistem. 
+Berdasarkan analisis kebutuhan, sistem ini memiliki dua aktor utama dengan 
+rincian sebagai berikut: 
+a. Admin 
+ Memiliki hak akses penuh untuk mengelola data master (guru dan jadwal), 
+menentukan titik koordinat sekolah (Setting Geofencing), serta memantau 
+rekapitulasi kehadiran guru di kelas secara real-time. Untuk aktor admin diisi 
+oleh wakasek kurikulum dan guru piket. 
+b. User (Guru) 
+ Aktor yang menggunakan sistem untuk melaporkan aktivitas KBM, 
+meliputi absensi kehadiran (scan QR), melihat jadwal mengajar, dan melihat 
+riwayat kehadiran. 
+ Beikut use case diagram dari sistem  monitoring KBM: 
+ 
+Gambar 3.3 Use Case Diagram
+
+34 
+ 
+ 
+a) UC1 = Login 
+b) UC2 = Mengelola Data Master 
+c) UC3 = Mengelola Jadwal Pelajaran 
+d) UC4 = Mengelola Master KBM 
+e) UC5 = Monitoring KBM dan Laporan 
+f) UC6 = Melakukan Scan Absensi 
+g) UC7 = Melihat Jadwal dan Riwayat 
+h) UC8 = Input Agenda KBM 
+i) UC9 = Input Rekap Absensi Siswa 
+ 
+c. Use Case Scenario 
+Use Case Scenario digunakan untuk mendeskripsikan tiap use case. 
+a) Use Case Scenario Login
+
+35 
+ 
+Tabel 3.8 Use Case Scenario Login 
+Use Case Name: 
+Login 
+ID: 
+UC1 
+Importance Level : High 
+Primary Actor : 
+Admin, Guru 
+Use Case Type: Detail, Essential 
+Stake holder and interest : Admin dan Guru yang ingin masuk ke 
+sistem 
+Brief Description: Use case ini menjelaskan bagaimana user dan admin 
+harus melakukan login terlebih dahulu sebelum mengakses dashboard 
+dari sistem monitoring KBM ini. 
+Triggers: User dan admin melakukan login 
+Type: External  
+Relationship : -  
+Association : -  
+Include : -  
+Extend : - 
+Normal Flow of Event: 
+1. Actor mengakses sistem 
+2. Actor masuk ke halaman Login 
+3. Actor memasukkan username dan password 
+4. Actor berhasil masuk ke sistem 
+Subflow: - 
+Alternate / Exceptional Flow: Jika nama pengguna atau kata sandi salah, 
+sistem menampilkan kesalahan pesan dan pengguna diminta kembali 
+proses login. 
+ 
+b) Use Case Scenario Mengelola Data Master 
+Tabel 3.9 Use Case Scenario Mengelola Data Master 
+Use Case Name: 
+Mengelola Data 
+master 
+ID: 
+UC2 
+Importance Level : High
+
+36 
+ 
+Primary Actor : 
+Admin 
+Use Case Type: Detail, Essential 
+Stake holder and interest : Admin ingin mengelola data entitas sekolah 
+(Guru, Siswa, Kelas, Mapel) 
+Brief Description: Use case ini menjelaskan proses admin dalam 
+menambah, mengubah, atau menghapus data master. 
+Triggers: Admin memilih menu Data Master 
+(Guru/Siswa/Kelas/Mapel) 
+Type: External 
+Relationship : -  
+Association : -  
+Include : Login 
+Extend : - 
+Normal Flow of Event: 
+1. Admin memilih salah satu submenu Data Master. 
+2. Sistem menampilkan daftar data yang dipilih. 
+3. Admin memilih aksi tambah, ubah, atau hapus. 
+4. Admin mengisi/memperbarui data pada formulir. 
+5. Admin menyimpan perubahan. 
+6. Sistem memperbarui database dan memberikan notifikasi berhasil. 
+Subflow: - 
+Alternate / Exceptional Flow: Jika data yang dimasukkan tidak 
+lengkap, sistem menampilkan pesan validasi dan data tidak disimpan. 
+ 
+c) Use Case Scenario Mengelola Jadwal Pelajaran 
+Tabel 3.10 Use Case Scenario Mengelola Jadwal Pelajaran 
+Use Case Name: 
+Mengelola Jadwal 
+Pelajaran 
+ID: 
+UC3 
+Importance Level : High 
+Primary Actor : 
+Admin 
+Use Case Type: Detail, Essential
+
+37 
+ 
+Stake holder and interest : Admin ingin mengatur jadwal Kegiatan 
+Belajar Mengajar (KBM). 
+Brief Description: Use case ini menjelaskan pengaturan hari, jam, kelas, 
+dan guru pengampu mapel. 
+Triggers: Admin memilih menu jadwal pelajaran 
+Type: External 
+Relationship : -  
+Association : -  
+Include : Login 
+Extend : - 
+Normal Flow of Event: 
+1. Admin membuka menu Jadwal Pelajaran. 
+2. Admin melakukan plot jadwal (pilih guru, kelas, dan jam). 
+3. Admin menyimpan jadwal tersebut. 
+4. Sistem mengecek bentrokan jadwal. 
+5. Sistem menyimpan jadwal dan menampilkannya di sistem. 
+Subflow: - 
+Alternate / Exceptional Flow: Jika terdapat jadwal guru atau kelas yang 
+bentrok, sistem menampilkan peringatan dan menolak penyimpanan. 
+ 
+d) Use Case Scenario Mengelola Master KBM 
+Tabel 3.11 Use Case Scenario Mengelola Master KBM 
+Use Case Name: 
+Mengelola Master 
+KBM 
+ID: 
+UC4 
+Importance Level : High 
+Primary Actor : 
+Admin 
+Use Case Type: Detail, Essential 
+Stake holder and interest : Admin ingin menetapkan standar kurikulum 
+(Prota, Prosem, Capaian Pembelajaran). 
+Brief Description: Use case ini menjelaskan proses input target materi 
+yang akan dimonitoring.
+
+38 
+ 
+Triggers: Admin memilih menu Master KBM. 
+Type: External 
+Relationship : -  
+Association : -  
+Include : Login 
+Extend : - 
+Normal Flow of Event: 
+1. Admin memilih menu Master KBM (Prota/Prosem). 
+2. Admin memasukkan data capaian pembelajaran per mata pelajaran. 
+3. Admin mengunggah/menginput rencana materi semester. 
+4. Admin menyimpan data. 
+5. Sistem merekam data sebagai standar acuan monitoring. 
+Subflow: - 
+Alternate / Exceptional Flow: Jika format dokumen atau data salah, 
+sistem meminta admin mengoreksi inputan. 
+ 
+e) Use Case Scenario Monitoring KBM dan Laporan 
+Tabel 3.12 Use Case Scenario Monitoring KBM dan Laporan 
+Use Case Name: 
+Monitoring KBM dan 
+Laporan 
+ID: 
+UC5 
+Importance Level : High 
+Primary Actor : 
+Admin 
+Use Case Type: Detail, Essential 
+Stake holder and interest : Admin ingin memantau aktivitas  KBM dan 
+mencetak dokumen rekap. 
+Brief Description: Use case ini menjelaskan pemantauan data KBM dan 
+pembuatan laporan. 
+Triggers: Admin memilih menu Monitoring atau Cetak Laporan. 
+Type: External 
+Relationship : -  
+Association : -
+
+39 
+ 
+Include : Login 
+Extend : - 
+Normal Flow of Event: 
+1. Admin membuka menu Monitoring KBM. 
+2. Sistem menampilkan rekap kehadiran guru dan kesesuaian materi. 
+3. Admin memilih periode laporan dan menekan tombol cetak. 
+4. Sistem men-generate file laporan (PDF/Excel). 
+Subflow: - 
+Alternate / Exceptional Flow: Jika data pada periode yang dipilih 
+kosong, sistem menampilkan pesan bahwa data tidak ditemukan. 
+ 
+f) Use Case Scenario Melihat Jadwal dan Riwayat 
+Tabel 3.13 Use Case Scenario Melihat Jadwal dan Riwayat 
+Use Case Name: 
+Melihat Jadwal dan 
+Riwayat 
+ID: 
+UC6 
+Importance Level : High 
+Primary Actor : 
+Guru 
+Use Case Type: Detail, Essential 
+Stake holder and interest : Guru ingin mengetahui jadwal mengajar dan 
+riwayat absensi pribadinya. 
+Brief Description: Use case ini menjelaskan akses informasi jadwal dan 
+log aktivitas guru. 
+Triggers: Guru memilih menu Jadwal & Riwayat. 
+Type: External 
+Relationship : -  
+Association : -  
+Include : Login 
+Extend : - 
+Normal Flow of Event: 
+1. Guru membuka menu Jadwal/Riwayat.
+
+40 
+ 
+2. Sistem mengambil data jadwal aktif dan log KBM guru yang 
+bersangkutan. 
+3. Sistem menampilkan daftar jadwal harian dan riwayat mengajar. 
+Subflow: - 
+Alternate / Exceptional Flow: Jika jadwal belum diinput admin, sistem 
+menampilkan pesan "Jadwal belum tersedia". 
+ 
+g) Use Case Scenario Melakukan Absensi 
+Tabel 3.14 Use Case Scenario Melakukan Absensi 
+Use Case Name: 
+Melakukan Absensi 
+ID: 
+UC7 
+Importance Level : High 
+Primary Actor : 
+Guru 
+Use Case Type: Detail, Essential 
+Stake holder and interest : Guru ingin melakukan validasi kehadiran 
+fisik sebelum memulai KBM. 
+Brief Description: Proses validasi lokasi menggunakan Algoritma 
+Haversine dan pemindaian QR Code. 
+Triggers: Guru memilih menu Scan Absensi. 
+Type: External 
+Relationship : -  
+Association : -  
+Include : Login, Validasi QR Code, Validasi Lokasi 
+Extend : - 
+Normal Flow of Event: 
+1. Guru memindai QR Code di kelas. 
+2. Sistem meminta akses GPS untuk menentukan koordinat. 
+3. Algoritma Haversine menghitung jarak antara guru dan titik pusat 
+sekolah. 
+4. Jika dalam radius yang ditentukan, absensi dinyatakan berhasil. 
+5. Sistem mencatat waktu kehadiran (Timestamp). 
+Subflow: -
+
+41 
+ 
+Alternate / Exceptional Flow: Jika guru berada di luar radius 
+(Geofencing), sistem menampilkan pesan "Anda di luar area sekolah" 
+dan menolak absensi. 
+ 
+ 
+h) Use Case Scenario Input Agenda KBM 
+Tabel 3.15 Use Case Scenario Input Agenda KBM 
+Use Case Name: 
+Input Agenda KBM 
+ID: 
+UC8 
+Importance Level : High 
+Primary Actor : 
+Guru 
+Use Case Type: Detail, Essential 
+Stake holder and interest : Guru ingin melaporkan materi yang 
+diajarkan pada sesi tersebut. 
+Brief Description: Use case ini menjelaskan pengisian agenda harian 
+secara digital. 
+Triggers: Guru memilih menu Agenda KBM setelah berhasil absen. 
+Type: External 
+Relationship : -  
+Association : -  
+Include : Login 
+Extend : - 
+Normal Flow of Event: 
+1. Guru mengisi formulir agenda KBM. 
+2. Guru memilih capaian pembelajaran yang telah diajarkan. 
+3. Guru memberikan catatan singkat mengenai kendala/aktivitas kelas. 
+4. Guru menekan tombol simpan. 
+5. Sistem memvalidasi input dan menyimpan agenda ke database. 
+Subflow: - 
+Alternate / Exceptional Flow: Jika kolom agenda kosong, sistem 
+menampilkan pesan peringatan untuk melengkapi formulir.
+
+42 
+ 
+i) Use Case Scenario Input Rekap Presensi Siswa 
+Tabel 3.16 Use Case Scenario Input Rekap Presensi Siswa 
+Use Case Name: 
+Input Rekap Presensi 
+Siswa 
+ID: 
+UC9 
+Importance Level : High 
+Primary Actor : 
+Guru 
+Use Case Type: Detail, Essential 
+Stake holder and interest : Guru ingin melaporkan jumlah rekapitulasi 
+kehadiran siswa (Hadir, Sakit, Izin, Alfa) pada sesi kelas yang sedang 
+diajar. 
+Brief Description: Use case ini menjelaskan proses penginputan angka 
+total kehadiran siswa tanpa perlu mendata identitas siswa satu per satu, 
+karena detail presensi sudah ditangani oleh sistem lain. 
+Triggers: Guru memilih menu Rekap Presensi Siswa. 
+Type: External 
+Relationship : -  
+Association : -  
+Include : Login 
+Extend : - 
+Normal Flow of Event: 
+1. Guru memilih menu Rekap Presensi Siswa. 
+2. Sistem menampilkan formulir isian rekapitulasi. 
+3. Guru memasukkan angka/jumlah siswa yang Hadir, Sakit, Izin, dan 
+Alfa. 
+4. Guru menekan tombol simpan. 
+5. Sistem menyimpan data rekapitulasi ke database untuk digabungkan 
+dengan laporan KBM. 
+Subflow: - 
+Alternate / Exceptional Flow: Jika belum ada jadwal yang tersedia, 
+sistem menampilkan pesan bahwa jadwal belum dibuat.
+
+43 
+ 
+2)  Activiti Diagram 
+  Activity Diagram digunakan untuk memodelkan alur proses atau aktivitas 
+yang terjadi di dalam sistem. Diagram ini menggambarkan urutan kegiatan yang 
+dilakukan oleh pengguna dan sistem saat menjalankan suatu proses. 
+a. Activity Diagram Login 
+Activity Diagram login digambarkan pada gambar 3.4 berikut: 
+Gambar 3.4 Activity Diagram Login 
+ 
+b. Activity Diagram Mengelola Data Master 
+Activity Diagram untuk mengelola data master digambarkan pada gambar 3.5 
+berikut:
+
+44 
+ 
+ Gambar 3.5 Activity Diagram Mengelola Data Master 
+ 
+c. Activity Diagram Kelola Jadwal Pelajaran 
+Activity Diagram untuk kelola jadwal pelajaran digambarkan pada gambar 
+3.6 berikut: 
+Gambar 3.6 Activity Diagram Kelola Jadwal Pelajaran 
+ 
+d. Activity Diagram Mengelola Master KBM 
+Activity Diagram untuk master kbm digambarkan pada gambar 3.7 berikut:
+
+45 
+ 
+Gambar 3.7 Activity Diagram Mengelola Master KBM 
+ 
+e. Activity Diagram Monitoring KBM dan Laporan 
+Activity Diagram untuk monitoring KBM dan laporan digambarkan pada 
+gambar 3.8 berikut: 
+Gambar 3.8 Activity Diagram Monitoring KBM dan Laporan 
+ 
+f. Activity Diagram Melakukan Scan Absensi 
+Acrivity Diagram untuk melakukan scan absensi digambarkan pada gambar 
+3.12 berikut: 
+Gambar 3.9 Activity Diagram Melakukan Scan Absensi
+
+46 
+ 
+ 
+g. Activity Diagram Melihat Jadwal dan Riwayat 
+Activity Diagram untuk jadwal dan riwayat digambarkan pada gambar 3.9 
+berikut: 
+Gambar 3.10 Activity Diagram Melihat Jadwal dan Riwayat 
+ 
+h. Activity Diagram Input Agenda KBM 
+Activity Diagram untuk input agenda KBM digambarkan pada gambar 3.11 
+berikut:  
+Gambar 3.11 Activity Diagram Input Agenda KBM
+
+47 
+ 
+ 
+i. Activity Diagram Input Rekap Absensi Siswa 
+Activity Diagram untuk input rekap absensi siswa digambarkan pada gambar 
+3.12 berikut: 
+Gambar 3.12 Activity Diagram Input Rekap Absensi Siswa 
+ 
+ 
+3)  Sequence Diagram 
+Sequence Diagram menggambarkan interaksi antar objek di dalam dan di sekitar 
+sistem (termasuk pengguna, display/form) berupa message yang digambarkan 
+terhadap waktu. 
+a. Sequence Diagram Login
+
+48 
+ 
+Gambar 3.13 Sequence Diagram Login 
+ 
+b. Sequence Diagram Mengelola Data Master 
+Gambar 3.14 Sequence Diagram Mengelola Data Master 
+ 
+c. Sequence Diagram Mengelola Jadwal Pelajaran 
+Gambar 3 15 Sequence Diagram Mengelola Jadwal Pelajaran 
+ 
+d. Sequence Diagram Mengelola Master KBM
+
+49 
+ 
+Gambar 3.16 Sequence Diagram Mengelola Master KBM 
+ 
+e. Sequence Diagram Monitoring KBM dan Laporan 
+Gambar 3.17 Sequence Diagram Monitoring KBM dan Laporan 
+ 
+f. Sequence Diagram Melakukan Scan Absensi 
+Gambar 3.18 Sequence Diagram Melakukan Scan Absensi
+
+50 
+ 
+g. Sequence Diagram Melihat Jadwal dan Riwayat 
+Gambar 3.19 Sequence Diagram  Melihat Jadwal dan Riwayat 
+ 
+h. Sequence Diagram Input Agenda KBM 
+Gambar 3.20 Sequence Diagram Input Agenda KBM 
+ 
+i. Sequence Diagram Rekap Absensi Siswa 
+Gambar 3.21 Sequence Diagram Rekap Absensi Siswa
+
+51 
+ 
+4)  Class Diagram 
+Gambar 3.22 Class Diagram
+
+52 
+ 
+1) Perancangan Antar Muka 
+a. Rancangan Antarmuka Halaman Login 
+Gambar 3.23 Rancangan Antarmuka Halaman Login 
+ 
+b. Antarmuka Mengelola Data Master 
+Gambar 3.24 Antarmuka Mengelola Data Master 
+ 
+c. Antarmuka Kelola Jadwal Pelajaran 
+Gambar 3.25 Antarmuka Kelola Jadwal Pelajaran 
+ 
+d. Antarmuka Mengelola Master KBM
+
+53 
+ 
+Gambar 3.26 Antarmuka Mengelola Master KBM 
+ 
+e. Antarmuka Monitoring KBM dan Laporan 
+Gambar 3.27 Antarmuka Monitoring KBM dan Laporan 
+ 
+f.  Antarmuka Melakukan Scan Absensi 
+Gambar 3.28 Antarmuka Melakukan Scan Absensi 
+ 
+g. Antarmuka Melihat Jadwal dan Riwayat 
+Gambar 3.29 Antarmuka Melihat Jadwal dan Riwayat
+
+54 
+ 
+ 
+h. Antarmuka Input Agenda KBM 
+Gambar 3.30 Antarmuka Input Agenda KBM 
+ 
+i. Antarmuka Input Rekap Absensi Siswa 
+Gambar 3.31 Antarmuka Input Rekap Absensi Siswa
+
+55 
+ 
+3.3.3 Coding (Pengkodean) 
+Tahap pengkodean merupakan proses dalam mengimplementasikan perancangan 
+yang sudah di buat kedalam bahasa pemrograman. pada website monitoring kegiatan 
+belajar mengajar ini menggunakan visual studio code (VS Code) sebagai aplikasi text 
+editor, laravel sebagai framework dan menggunakan bahasa PHP sebagai bahasa 
+pemrograman serta MYSQL untuk database managemen sistem (DBMS). 
+ 
+3.3.4 Testing (Pengujian) 
+Rencana pengujian (Testing) dilakukan sebagai langkah krusial untuk memverifikasi 
+bahwa sistem yang dibangun telah bebas dari kesalahan logika (bug) dan memenuhi 
+kebutuhan pengguna sebelum diimplementasikan sepenuhnya. Tahapan pengujian sistem 
+ini dibagi menjadi dua fase utama, yaitu Pengujian Alpha (Alpha Testing) dan Pengujian 
+Beta (Beta Testing), dengan rincian pelaksana sebagai berikut: 
+1. Pengujian Alpha  
+Pengujian ini dilakukan oleh pengembang sistem (penulis) secara mandiri. 
+Metode yang digunakan adalah Black Box Testing, di mana pengujian berfokus pada 
+fungsionalitas input dan output tanpa memeriksa struktur kode internal. Fokus 
+Pengujiannya Adalah memastikan seluruh fitur utama berjalan sesuai logika, seperti 
+akurasi perhitungan jarak menggunakan Algoritma Haversine, keberhasilan 
+pemindaian QR Code, serta validasi batasan wilayah (Geofencing). Jika ditemukan 
+kesalahan pada tahap ini, perbaikan akan langsung dilakukan oleh penulis sebelum 
+sistem diserahkan kepada pengguna. 
+2. Pengujian Beta  
+Pengujian ini dilakukan secara objektif oleh pengguna akhir (end-users) di 
+lingkungan asli, yaitu SMK Negeri Kasomalang. Pengujian ini melibatkan dua 
+kategori pengguna: 
+1) Admin:  
+Diwakili oleh Wakil Kepala Sekolah Bidang Kurikulum dan Guru Piket, yang 
+akan menguji fitur pengelolaan data master, pengaturan lokasi sekolah dan kelas, 
+dan pemantauan (monitoring) kehadiran secara real-time. 
+2) User (Guru):
+
+56 
+ 
+Diwakili oleh sampel Guru Mata Pelajaran, yang akan menguji kemudahan 
+proses absensi menggunakan smartphone, kecepatan respons sistem saat memindai 
+QR Code, dan akses terhadap jadwal mengajar. 
+Metode yang digunakan pada tahap ini adalah User Acceptance Test (UAT), yaitu 
+pengujian untuk memvalidasi apakah sistem telah sesuai dengan kebutuhan bisnis 
+sekolah, mudah digunakan (user-friendly), dan siap untuk dioperasikan dalam kegiatan 
+belajar mengajar sehari-hari.
+
+56 
+BAB IV 
+JADWAL KERJA 
+No Tahapan Target Output 
+Bulan 
+Oktober November Desember Januari Februari Maret April Mei Juni 
+3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 
+1 
+Melakukan 
+Kunjungan 
+beserta 
+penyampaian 
+izin dan 
+maksud 
+penelitian 
+Diizinkan 
+melakukan 
+penelitian 
+                                                                   
+2 
+Wawancara 
+dan Observasi 
+Memahami 
+permasalahan 
+yang terjadi di 
+tempat 
+                                                                   
+3 
+Studi 
+Dokumen 
+Teori dan 
+keilmuan yang 
+berkaitan dengan 
+penelitian sudah 
+dipahami 
+                                                                   
+4 
+Pengumpulan 
+Data 
+Data yang 
+diperlukan dalam 
+penelitian sudah 
+diperoleh 
+                                                                   
+5 
+XP: Planning 
+(Perencanaan) 
+Teridentifikasinya 
+User Stories, 
+Analisis 
+Kebutuhan 
+(Fungsional & 
+Non-Fungsional),
+
+57 
+ 
+No Tahapan Target Output 
+Bulan 
+Oktober November Desember Januari Februari Maret April Mei Juni 
+3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 1 2 3 4 
+serta Analisa 
+Pengguna (Admin 
+& Guru). 
+6 
+XP: Design 
+(Perancangan) 
+Terselesaikannya 
+rancangan UML 
+(Use Case, 
+Activity, 
+Sequence, Class 
+Diagram), Desain 
+Database, dan 
+Antarmuka 
+Sistem (UI). 
+                                  
+7 
+XP : Coding 
+(Pengkodean) 
+Terbangunnya 
+sistem monitoring 
+menggunakan 
+Framework 
+Laravel, MySQL, 
+serta integrasi 
+fitur Geofencing 
+(Haversine) & QR 
+Code. 
+                                  
+8 
+XP: Testing 
+(Pengujian) 
+Terlaksananya 
+Pengujian Alpha 
+(Black Box 
+Testing) dan 
+Pengujian Beta 
+(User Acceptance 
+Test) yang 
+diterima oleh 
+pihak sekolah.
+
+58 
+DAFTAR PUSTAKA 
+ 
+1. Okky sukatendel APSS. Penerapan Framework Laravel Pada Sistem Kehadiran 
+Siswa dengan Location-Based Attendance Tracking Berbasis Website (Studi 
+Kasus: SMK Swasta Pemda Langkat). J Inform dan Tek Elektro Terap [Internet]. 
+2025;13(3S1):263‚Äì9. Available from: 
+https://journal.eng.unila.ac.id/index.php/jitet/article/view/7578 
+2. Lihoko D. Pembangunan Aplikasi Monitoring Kehadiran Siswa Berbasis Android 
+Di Sma Plus Al-Wahid. J Penelit Mhs Tek dan Ilmu Komput. 2024;4(1):9‚Äì16.  
+3. Arifin KA, Metandi F, Hadiwijaya NA, Samarinda PN, Keledang S. APLIKASI 
+ABSENSI BERBASIS GPS DAN SWAFOTO Menggunakan Framework Laravel 
+Pada Pt Kaltim. J Media Akad. 2024;2(9).  
+4. Fitri M, Daheri M, Warlizasusi J, Sumarto S. Monitoring Peran Guru Piket dalam 
+Proses Kegiatan Belajar Mengajar. Indones J Multidiscip Soc Technol. 
+2024;2(2):34‚Äì8.  
+5. Bayu Y, Siregar A, Prasetyo T, Agung TC, Yusman Y. RANCANG BANGUN 
+APLIKASI ABSENSI KARYAWAN BERBASIS GPS DAN FACE CAMERA 
+DENGAN FRAMEWORK LARAVEL (STUDI KASUS‚ÄØ: PT KODINGLAB 
+INTEGRASI INDONESIA). JITET (Jurnal Inform dan Tek Elektro Ter. 
+2024;12(3).  
+6. Fahriza AS, Izhari F, Perwitasari ID. Aplikasi Global Positioning Sistem (GPS) 
+Pencatat Kehadiran Guru di Sekolah SMP Negeri 7 Binjai Berbasis Web. J Minfo 
+Polgan. 2025;13(2):2552‚Äì6.  
+7. Maulana D, Purnama RA, Bina U, Informatika S. SISTEM ABSENSI 
+GEOFENCING DAN MANAJEMEN KARYAWAN TERPUSAT BERBASIS 
+WEB PADA PT KOSTZY HIDUP KERJA MAIN. JITET (Jurnal Inform dan Tek 
+Elektro Ter. 2025;13(3).  
+8. Rahayu S, Fanni R, Bima K. Perbandingan Haversine Formula dan Euclidean 
+Distance dalam Pencarian Jarak Terdekat Rumah Penampungan Hewan ( Shelter 
+). J Ilm FIFO. 2022;XIV(1):25‚Äì34.  
+9. Fauzan M, Christian E, P PBAA. Rancang Bangun Aplikasi Presensi 
+Menggunakan Algoritma Haversine ( Studi Kasus Badan Kepegawaian Daerah
+
+59 
+ 
+Provinsi Kalimantan Tengah ) Berbasis Android. JOINTECOMS (Journal Inf 
+Technol Comput Sci. 2024;4(February):81‚Äì8.  
+10. Fitriyana WT, Patmi Kasih, Danar Putra Pamungkas. IMPLEMENTASI 
+GEOFENCING UNTUK SISTEM PRESENSI KARYAWAN DARI LUAR 
+KANTOR PADA BADAN PERTANAHAN KAB. NGANJUK. Nusant Eng. 
+2025;8(01):101‚Äì9.  
+11. Prabowo S, Ginanjar R. Universal Android-Based Attendance Application Using 
+the Geofence Method. IT Soc. 2023;6(1):21‚Äì6.  
+12. Harfanie T, Fhonna RP, Hasibuan A. Pengembangan Sistem Informasi Rekam 
+Medis Di Puskesmas Satria Kota Tebing Tinggi Berbasis Website. PRINSIP Portal 
+Ris Inov Sist Perangkat Lunak. 2024;2(April):119‚Äì28.  
+13. Sains J, Islam U, Sumatera N, Islam U, Sumatera N. INTEGRASI DATA BASE 
+BERBASIS CLOUD UNTUK SKALABILITAS BISNIS: STUDI KASUS 
+NETFLIX Tri Putri Rezeki. J Sains Student Res. 2025;3(3):328‚Äì40.  
+14. Informatika PS, Atma U, Yogyakarta J, Studi P, Informasi S, Atma U, et al. 
+Implementasi Pengujian Alpha dan Beta Testing pada Aplikasi Gamelan Virtual 
+Reality. KONSTELASI Konvergensi Teknol dan Sist Inf. 2023;3(1):48‚Äì60.  
+15. Pernando J. Sistem Absensi Online Berdasarkan GPS Menggunakan Framework 
+Laravel. JEKIN - J Tek Inform. 2021;1(1):39‚Äì49.  
+16. Of D, Recognition AF, Method P. DEVELOPMENT OF A FACE 
+RECOGNITION AND GEOFENCING BASED ATTENDANCE 
+INFORMATION SYSTEM USING THE PROTOTYPING METHOD. J Komput 
+Indones. 2025;3(01):66‚Äì81.  
+17. Pertiwi DH, Agustini HE, Effendi H, Veronica M. Penerapan Extreme 
+Programming (XP) pada Sistem Informasi Pembayaran Asuransi Perbaikan 
+Kendaraan di CV Tiara Persada Berbasis Web. J Ilm Inform Glob. 
+2022;13(2):123‚Äì30.  
+18. Paramitha AAII, Grana E, Dewi A, Informasi S, Primakara U, Informasi S. 
+IMPLEMENTASI METODE EXTREME PROGRAMMING UNTUK 
+PENGEMBANGAN KARIER DAN ALUMNI. JATI (Jurnal Mhs Tek Inform. 
+2024;8(5):10014‚Äì22.  
+19. Dylen V, Lee FS, Geasela M. Aplikasi Inventaris Berbasis Website Pada Toko
+
+60 
+ 
+Naomi Wig Menggunakan Metode Extreme Programing. J Teknol Dan Sist Inf 
+Bisnis-JTEKSIS [Internet]. 2024;6(2):339. Available from: 
+http://jurnal.unidha.ac.id/index.php/jteksishttps://doi.org/10.47233/jteksis.v6i2.12
+14 
+20. Teknologi J, Dan P, Jtpp P, Nurrisa F, Hermina D. Pendekatan Kualitatif dalam 
+Penelitian‚ÄØ: Strategi , Tahapan , dan Analisis Data Jurnal Teknologi Pendidikan 
+Dan Pembelajaran ( JTPP ). J Kopusindo (Jurnal Teknol Pendidik dan 
+Pembelajaran). 2025;02(03):793‚Äì800.
+
+lxi 
+ 
+ 
+LAMPIRAN 
+ 
+Lampiran  1 Surat Permohonan Izin Penelitian
+
+lxii 
+ 
+ 
+Lampiran  2 Surat Permohonan Izin Wawancara
+
+lxiii 
+ 
+ 
+Lampiran  3 Surat Balasan Permohonan Izin Penelitian
+
+lxiv 
+ 
+ 
+Lampiran  4 Transkrip Wawancara 1 (1)
+
+lxv 
+ 
+ 
+Lampiran  5 Transkrip Wawancara 1 (2)
+
+lxvi 
+ 
+ 
+Lampiran  6 Transkrip Wawancara 1 (3)
+
+lxvii 
+ 
+ 
+Lampiran  7 Dokumentasi
